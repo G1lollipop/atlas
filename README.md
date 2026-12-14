@@ -1,6 +1,14 @@
 # Atlas
 
-Atlas is a distributed resource-aware job scheduler written in Go for heterogeneous AI workloads. It coordinates CPU/GPU workers using resource-aware scheduling, lease-based execution, crash recovery, retries, and Kubernetes autoscaling.
+Atlas is a distributed job scheduler in Go. It reserves CPU, memory and GPU capacity in PostgreSQL, then leases each job to a worker. If a worker dies, another can retry the job with the same execution key.
+
+## What happens when a worker crashes?
+
+In one test, a worker committed a database write and was killed before reporting completion. The next attempt reused the execution key and finished with **one protected write**. Delivery is at least once. Handlers must make their own side effects idempotent.
+
+[Seven failure scenarios](docs/CHAOS.md) · [Scaling from 1 to 16 workers](docs/BENCHMARKS.md) · [Placement policies](internal/scheduler/policy.go) · [Run locally](#run-and-explore)
+
+## How jobs move through Atlas
 
 ```mermaid
 flowchart TD
@@ -21,15 +29,16 @@ GPU count, VRAM, and accelerator fit, then reserves resources transactionally.
 Workers execute only their own assignments through a bounded pool. Long work
 renews its lease; shutdown drains current work; expired ownership is recovered.
 
-The delivery guarantee is **at-least-once**. A stable execution key lets handlers
-deduplicate external effects. Failures retry with capped jitter, and operators
+Failures retry with capped jitter, and operators
 can inspect, retry, or discard dead letters. Persisted trace context connects
 submission, scheduling, execution, and result storage in one job trace.
 
 FirstFit, LeastLoaded, BestFit, and PriorityAware strategies make placement
 trade-offs testable. CPU and GPU pools can scale independently from queue-depth
 signals. GPU workloads and the default GPU deployment are simulated; real GPU
-execution requires a suitable handler, image, and device allocation.
+execution requires a suitable handler, image, and device allocation. The companion
+[forecasting project](https://github.com/G1lollipop/atlas-predictive-autoscaler)
+compares queue-based and predictive scaling under a fixed worker budget.
 
 ## Measured behavior
 
