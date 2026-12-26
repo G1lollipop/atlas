@@ -5,10 +5,10 @@ The experiment command starts Atlas API, scheduler, and worker processes against
 Run this from the repository's WSL checkout with the cached Go toolchain and the isolated verification database. The binaries must be built from the same checkout being measured:
 
 ```bash
-export GOBIN=/home/herbert/.cache/atlas-verification/go/bin
-export GOMODCACHE=/home/herbert/.cache/atlas-verification/mod
-export GOCACHE=/home/herbert/.cache/atlas-verification/build
-GO=/home/herbert/.cache/atlas-verification/go/bin/go
+export GOBIN=$HOME/.cache/atlas-verification/go/bin
+export GOMODCACHE=$HOME/.cache/atlas-verification/mod
+export GOCACHE=$HOME/.cache/atlas-verification/build
+GO=$HOME/.cache/atlas-verification/go/bin/go
 # With another Go 1.26.5 installation, use: GO="$(command -v go)"
 
 mkdir -p /tmp/atlas-experiment-bin
@@ -28,7 +28,7 @@ DATABASE_URL='postgres://atlas_test@127.0.0.1:55432/postgres?sslmode=disable' \
   --api-bin /tmp/atlas-experiment-bin/api \
   --scheduler-bin /tmp/atlas-experiment-bin/scheduler \
   --worker-bin /tmp/atlas-experiment-bin/experiment-worker \
-  --pg-pid-file /home/herbert/.cache/atlas-verification/pg/data/postmaster.pid \
+  --pg-pid-file $HOME/.cache/atlas-verification/pg/data/postmaster.pid \
   --out artifacts/experiments/cpu-$(date -u +%Y%m%dT%H%M%SZ)
 ```
 
@@ -43,7 +43,7 @@ DATABASE_URL='postgres://atlas_test@127.0.0.1:55432/postgres?sslmode=disable' \
   --api-bin /tmp/atlas-experiment-bin/api \
   --scheduler-bin /tmp/atlas-experiment-bin/scheduler \
   --worker-bin /tmp/atlas-experiment-bin/experiment-worker \
-  --pg-pid-file /home/herbert/.cache/atlas-verification/pg/data/postmaster.pid \
+  --pg-pid-file $HOME/.cache/atlas-verification/pg/data/postmaster.pid \
   --out artifacts/experiments/mixed-$(date -u +%Y%m%dT%H%M%SZ)
 ```
 

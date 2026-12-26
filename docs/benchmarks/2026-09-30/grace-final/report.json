@@ -55,7 +55,7 @@
     "goarch": "amd64",
     "gomaxprocs": 6,
     "goos": "linux",
-    "hostname": "TUF-Air-Herbert",
+    "hostname": "benchmark-host",
     "logical_cpu_count": 6
   },
   "migrations_applied": [
