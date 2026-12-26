@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Atlas 中文项目全解：Go、PostgreSQL、CPU/GPU 调度、事务预留、租约与恢复、性能证据和源码阅读路线。">
+<title>Atlas · 项目全解</title>
+<style>
+:root{--bg:#f5f4ef;--paper:#fffefa;--ink:#182b37;--muted:#536975;--line:#d9e1df;--brand:#006f65;--tint:#e6f2ed;--nav:#122c37;--gold:#d6af67;--warm:#fff2db;--red:#9f433a;--shadow:0 12px 38px #142c3610;--mono:Consolas,"Cascadia Code",monospace}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:35px}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI","Microsoft YaHei",system-ui,sans-serif;font-size:15px;line-height:1.9}a{color:var(--brand);text-underline-offset:4px}button,input,select{font:inherit}button,select{cursor:pointer}button{border:1px solid var(--line);border-radius:9px;padding:8px 14px;background:var(--paper);color:var(--ink)}button:hover{border-color:var(--brand);background:var(--tint)}button:disabled{opacity:.45;cursor:default}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:3px}button[aria-pressed="true"],.primary{background:var(--brand);color:white;border-color:var(--brand)}.skip{position:fixed;top:-80px;left:12px;z-index:100;background:white;padding:10px}.skip:focus{top:12px}.rail{position:fixed;inset:0 auto 0 0;width:265px;background:var(--nav);color:#d7e7e9;padding:30px 24px;overflow:auto;z-index:20;display:flex;flex-direction:column;gap:20px}.wordmark{font-weight:800;font-size:29px;letter-spacing:5px;color:#fff}.wordmark span{color:var(--gold)}.rail .sub{font-size:12px;letter-spacing:2px;color:#aec9cd}.rail input{width:100%;background:#ffffff0c;color:white;border:1px solid #ffffff30;padding:10px;border-radius:8px}.rail input::placeholder{color:#bdd0d2}.rail nav{display:grid;gap:3px}.rail nav a{display:flex;gap:12px;align-items:center;color:#c5dadd;text-decoration:none;padding:7px 9px;border-radius:7px;font-size:12px;line-height:1.6}.rail nav a small{color:#89acb5;font:11px var(--mono)}.rail nav a:hover,.rail nav a.active{background:#ffffff13;color:white}.rail nav a.active{box-shadow:inset 3px 0 var(--gold)}.rail nav a[hidden]{display:none}.rail footer{font-size:11px;color:#a0bbc0;margin-top:auto}.rail .tools{display:flex;gap:6px}.rail .tools button{background:transparent;color:#d7e7e9;border-color:#ffffff35;font-size:12px;padding:6px 9px}.progress{height:3px;background:#ffffff20}.progress i{display:block;height:100%;width:0;background:var(--gold)}main{margin-left:265px;max-width:1550px;padding:44px 6vw 70px}.eyebrow{font:11px var(--mono);letter-spacing:2.5px;text-transform:uppercase;color:var(--brand);margin:0 0 18px}.hero{padding:24px 0 42px}.hero h1{font-size:clamp(42px,5vw,74px);letter-spacing:-3px;line-height:1.12;margin:20px 0}.hero h1 em{color:var(--brand);font-style:normal}.lead{font-size:18px;max-width:790px;color:var(--muted);line-height:1.95}.meta,.pills{display:flex;gap:9px;flex-wrap:wrap}.pill{font-size:11px;border:1px solid var(--line);border-radius:30px;padding:3px 11px;background:var(--paper)}.hero-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:30px;margin-top:32px}.card,.panel{background:var(--paper);border:1px solid var(--line);border-radius:15px;padding:24px;box-shadow:var(--shadow)}.card h3,.panel h3{margin-top:0}.hero-note{border-left:3px solid var(--brand);padding:2px 0 2px 20px}.hero-note strong{font-size:16px}.hero-note p{color:var(--muted);font-size:13px}.stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}.stat strong{display:block;font-size:27px;line-height:1.3;color:var(--brand)}.stat span{font-size:11px;color:var(--muted)}section{padding:40px 0 28px;border-top:1px solid var(--line);scroll-margin-top:20px}section h2{font-size:30px;letter-spacing:-.8px;margin:4px 0 16px;line-height:1.4}section .num{font:12px var(--mono);letter-spacing:2px;color:var(--brand)}section>p{max-width:900px}h3{font-size:18px;margin:25px 0 9px}h4{font-size:15px;margin:16px 0 8px}p{margin:10px 0 16px}.muted,.caption{color:var(--muted)}.caption{font-size:12px}.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.callout{padding:17px 21px;border-radius:10px;background:var(--tint);border-left:3px solid var(--brand);margin:20px 0;font-size:14px}.callout.warm{background:var(--warm);border-color:var(--gold)}ul,ol{padding-left:23px}li{margin:7px 0}code{font-family:var(--mono);font-size:.88em;overflow-wrap:anywhere;background:#6a8a8c10;padding:2px 4px;border-radius:4px}pre{position:relative;background:#132d38;color:#d6eced;padding:24px;border-radius:12px;overflow:auto;font:12px/1.8 var(--mono);tab-size:2;white-space:pre;max-width:100%}pre code{font:inherit;background:none;padding:0;color:inherit}.code-wrap{position:relative;min-width:0}.copy{position:absolute;right:10px;top:10px;color:#def0ee;background:#28444d;border-color:#517078;font-size:11px;padding:3px 8px;z-index:1}.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:12px;margin:17px 0;background:var(--paper)}table{border-collapse:collapse;width:100%;text-align:left;font-size:13px}th{background:var(--tint);font-size:12px;letter-spacing:.3px}th,td{padding:13px 16px;border-bottom:1px solid var(--line);vertical-align:top}tr:last-child td{border-bottom:0}td:first-child{font-weight:600}blockquote{margin:18px 0;border-left:3px solid var(--gold);padding:10px 20px;background:var(--paper);font-size:17px}.source{font-size:12px;color:var(--muted);margin:17px 0}.source a{margin-right:12px;display:inline-block}.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:20px 0}.flow span{border:1px solid var(--line);padding:7px 11px;border-radius:8px;background:var(--paper);font:12px var(--mono)}.flow b{color:var(--brand)}.arch{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.arch button{text-align:left;padding:18px;line-height:1.7}.arch button strong{display:block;font-size:16px}.arch button small{display:block;font-size:12px}.arch .db{grid-column:1/-1;text-align:center;background:var(--nav);color:white;border-color:var(--nav)}.arch-detail{min-height:150px;margin-top:16px}.arch-detail h3{margin:0 0 7px}.toolbar{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:16px 0}.toolbar label{font-size:13px;color:var(--muted)}select,input[type=number]{background:var(--paper);border:1px solid var(--line);padding:8px 10px;border-radius:8px;color:var(--ink);max-width:100%}.state-track{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:17px 0}.state{padding:6px 9px;border:1px solid var(--line);border-radius:6px;font:11px/1.6 var(--mono);background:var(--paper);opacity:.6}.state.current{background:var(--brand);border-color:var(--brand);color:white;opacity:1}.step-body{background:var(--paper);border:1px solid var(--line);padding:22px;border-radius:12px;min-height:210px}.step-body h3{margin:4px 0 8px}.step-index{font:11px var(--mono);color:var(--brand)}.step-log{font:12px var(--mono);color:var(--muted);background:var(--bg);padding:12px;border-radius:7px;overflow-wrap:anywhere}.timeline{border-left:2px solid var(--line);margin:20px 0 20px 10px;padding-left:26px;counter-reset:timeline}.timeline article{position:relative;margin:0 0 23px}.timeline article:before{counter-increment:timeline;content:counter(timeline);position:absolute;left:-41px;top:1px;background:var(--brand);color:white;border-radius:50%;font:11px/26px var(--mono);width:26px;text-align:center}.timeline h4{margin:0 0 5px}.timeline p{font-size:14px;margin:5px 0}.fields{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.fields label{font-size:12px;color:var(--muted)}.fields input,.fields select{display:block;width:100%;margin-top:5px}.winner{border-left:3px solid var(--brand);padding-left:15px;margin:16px 0}.meter{height:6px;border-radius:3px;background:var(--line);margin:8px 0}.meter i{display:block;background:var(--brand);height:100%;border-radius:3px}.chart{width:100%;height:auto;max-height:370px;display:block}.legend{display:flex;flex-wrap:wrap;gap:15px;font-size:12px;color:var(--muted)}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--brand);margin-right:5px}.dot.gold{background:var(--gold)}details{border:1px solid var(--line);border-radius:10px;background:var(--paper);padding:14px 18px;margin:10px 0}summary{cursor:pointer;font-weight:600}details p{font-size:14px;color:var(--muted);margin-bottom:5px}.path-list{display:grid;gap:10px}.path-row{display:grid;grid-template-columns:38px 1fr;gap:10px;padding:15px 18px;border:1px solid var(--line);border-radius:10px;background:var(--paper)}.path-row b{color:var(--brand);font:22px var(--mono)}.path-row p{font-size:13px;margin:3px 0}.checklist li::marker{color:var(--brand)}.doc-links{columns:2;column-gap:30px}.doc-links a{display:block;break-inside:avoid;font-size:13px;padding:5px 0}.end{border-top:1px solid var(--line);margin-top:30px;padding-top:25px;font-size:12px;color:var(--muted)}#search-status{font-size:11px;min-height:18px;color:#a9c7cb}.mobile-head{display:none}.toast{position:fixed;bottom:24px;right:24px;background:var(--nav);color:white;border-radius:9px;padding:10px 18px;font-size:13px;z-index:80}.toast[hidden]{display:none}.tag{display:inline-block;font-size:11px;background:var(--tint);color:var(--brand);padding:1px 7px;border-radius:5px}.resource-card{padding:17px}.resource-card h4{margin-top:0}.small{font-size:13px}.no-break{white-space:nowrap}.section-intro{color:var(--muted);font-size:16px}.inline-svg{width:100%;max-width:900px;height:auto;display:block;margin:20px auto}.inline-svg text{font-family:"Segoe UI","Microsoft YaHei",sans-serif;fill:var(--ink)}.inline-svg .node{fill:var(--paper);stroke:var(--line)}.inline-svg .connector{stroke:var(--brand);fill:none;stroke-width:2}.inline-svg .accent{fill:var(--tint);stroke:var(--brand)}
+body.dark{--bg:#10242d;--paper:#17323c;--ink:#dfebec;--muted:#a9bfc5;--line:#34505a;--brand:#72d4b6;--tint:#24443f;--nav:#0c1d25;--gold:#dcbd7d;--warm:#3b3427;--red:#ef9c91;--shadow:none}body.dark button[aria-pressed="true"],body.dark .primary,body.dark .state.current{color:#0b3029}body.dark .arch .db{background:#0c1d25;color:white}body.dark pre{background:#0b1b23}
+@media(min-width:1700px){main{padding-left:95px;padding-right:95px}}@media(max-width:1150px){.rail{width:225px;padding:26px 16px}main{margin-left:225px;padding:30px 4vw}.hero-grid{grid-template-columns:1fr}.grid4{grid-template-columns:repeat(2,1fr)}.grid3{grid-template-columns:repeat(2,1fr)}.fields{grid-template-columns:repeat(2,1fr)}}@media(max-width:780px){.rail{transform:translateX(-100%);transition:transform .2s;width:265px}.rail.open{transform:translateX(0);box-shadow:10px 0 60px #0005}.mobile-head{display:flex;position:sticky;top:0;justify-content:space-between;align-items:center;background:var(--paper);border-bottom:1px solid var(--line);padding:10px 16px;z-index:19;font-weight:700;letter-spacing:2px}.mobile-head button{font-size:12px}main{margin-left:0;padding:22px 22px 50px}.hero{padding-top:5px}.hero h1{font-size:47px}.lead{font-size:16px}.grid2,.grid3,.grid4{grid-template-columns:1fr}.arch{grid-template-columns:1fr}.arch .db{grid-column:auto}.stat-grid{gap:8px}.stat strong{font-size:23px}section h2{font-size:26px}.card,.panel{padding:19px}section{padding:32px 0 22px}html{scroll-padding-top:70px}.doc-links{columns:1}.table-wrap table{min-width:570px}.step-body{min-height:290px}.inline-svg text{font-size:14px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media print{body,body.dark{--bg:white;--paper:white;--ink:#111;--muted:#444;--line:#bbb;--brand:#16574d;--tint:#f0f5f3;--warm:#faf4e8;background:white;color:#111;font-size:10pt}.rail,.mobile-head,.copy,.toolbar button,.toast,.skip,.print-hide{display:none!important}main{margin:0;max-width:none;padding:0}.hero{padding-top:0}.hero h1{font-size:42pt}section{padding:20px 0}.hero-grid{grid-template-columns:1fr}.card,.panel{box-shadow:none;break-inside:avoid}h2,h3,h4{break-after:avoid}pre{white-space:pre-wrap;background:#f4f4f4;color:#111;font-size:8pt;border:1px solid #ccc}a{color:inherit}.grid2,.grid3{grid-template-columns:1fr 1fr}details{break-inside:avoid}details>*{display:block!important}.table-wrap{overflow:visible}table{font-size:8pt}th,td{padding:7px}.step-body{min-height:0}svg{max-height:280px}.caption{font-size:8pt}.fields input,.fields select{border-color:#aaa}.end{font-size:8pt}@page{margin:15mm}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<div class="mobile-head"><span>ATLAS / 项目全解</span><button id="menu-toggle" aria-controls="sidebar" aria-expanded="false">目录</button></div>
+<aside class="rail" id="sidebar" aria-label="项目导览">
+  <div><div class="wordmark">ATL<span>A</span>S</div><div class="sub">THE PROJECT FIELD GUIDE</div></div>
+  <div><label for="nav-search" class="sub">查找章节 / 关键词</label><input id="nav-search" type="search" placeholder="例如：租约、GPU、API" autocomplete="off"><div id="search-status" role="status" aria-live="polite"></div></div>
+  <nav id="toc" aria-label="章节目录"></nav>
+  <footer><div class="tools"><button id="theme-toggle" aria-pressed="false">深色阅读</button><button id="print-button">打印 / PDF</button></div><p>中文 · 离线可读 · 源码可追溯<br>本地版本 58125a9 · 2026.10.16</p><div class="progress" aria-hidden="true"><i id="reading-progress"></i></div></footer>
+</aside>
+<main id="main">
+<header class="hero" id="top">
+  <p class="eyebrow">Distributed systems / Resource-aware scheduling</p>
+  <div class="meta"><span class="pill">Go 1.26.5</span><span class="pill">PostgreSQL</span><span class="pill">CPU / GPU placement</span><span class="pill">中文项目全解</span></div>
+  <h1>理解 Atlas，<br>从一项任务的<em>旅程</em>开始。</h1>
+  <p class="lead">Atlas 是一个用 Go 实现的分布式资源感知任务调度系统。它为异构 CPU/GPU 工作负载选择合适的 Worker，以数据库事务预留资源，用可续期租约管理执行所有权，并处理重试、崩溃恢复、取消与运行观测。</p>
+  <div class="hero-grid"><div class="hero-note"><strong>阅读主线</strong><p>先看“为什么需要它”，再跟踪一次任务如何提交、分配、执行、恢复，最后用真实的本地实验数据理解它的能力和限制。所有交互演示均在页面内运行，不会调用 API 或修改项目数据。</p><div class="toolbar"><a href="#overview">从项目定位开始 →</a><a href="#lifecycle">直接看交互流程 →</a></div></div><div class="card"><span class="eyebrow">Repository evidence</span><div class="stat-grid"><div class="stat"><strong>3</strong><span>核心服务进程</span></div><div class="stat"><strong>4</strong><span>可切换调度策略</span></div><div class="stat"><strong>9,000</strong><span>历史实验任务</span></div></div><p class="caption">9,000 项任务来自 2026-09-30 的 30 次本地实验；采用模拟 50 ms handler，不代表真实模型推理或线上容量。</p></div></div>
+  <noscript><div class="callout warm">当前浏览器未启用 JavaScript。正文、源码链接和数据表仍可阅读；目录生成与交互演示需要启用 JavaScript。</div></noscript>
+</header>
+
+<section id="overview" data-title="项目定位" data-keywords="背景 目标 用途 介绍 AI CPU GPU 分布式 scheduler">
+<span class="num">01 / THE PROBLEM</span><h2>这个项目在解决什么问题？</h2>
+<p>假设你有一批后台任务：生成文本向量、做推理、批量转换数据。机器配置不同，有些只有 CPU，有些拥有 GPU；任务需要的内存、显存和执行时间也不同。只把任务放进一个队列，还不足以回答下面的问题。</p>
+<div class="grid3"><div class="card"><h3>能放在哪里？</h3><p>这项任务需要 2 核 CPU、4 GB RAM，或者一张至少 16 GB 显存的 GPU。调度器要排除资源不足、设备类型不匹配或已失联的 Worker。</p></div><div class="card"><h3>谁现在有权执行？</h3><p>两个调度动作不能同时花掉同一份内存；多个执行进程不能同时领取同一个有效 attempt。所有权需要数据库中的持久记录。</p></div><div class="card"><h3>出错后怎样继续？</h3><p>Worker 可能崩溃，网络可能中断，外部调用可能超时。系统要区分等待、重试、死信和取消，并拒绝过期执行者写回结果。</p></div></div>
+<blockquote>Atlas 把“何时能运行”“放到哪台 Worker”“本次谁拥有执行权”拆成不同阶段，再用 PostgreSQL 事务把这些阶段连接起来。</blockquote>
+<h3>适合用它理解的工程主题</h3>
+<p>后台任务基础设施、异构资源调度、数据库并发控制、至少一次执行、故障恢复、服务可观测性和基于队列需求的扩容。Cron 与依赖任务属于输入能力；核心工程问题是资源分配和分布式所有权。</p>
+<div class="callout warm"><strong>AI 工作负载的实现范围：</strong>内置 embedding 使用确定性的 feature-hash 向量；inference 使用小型模拟情感分类器；GPU 容量默认是用于演示调度的声明。真正执行 CUDA 或实际模型，需要额外的 handler、镜像与设备配置。</div>
+<p class="source">依据：<a href="../README.md">README</a><a href="ARCHITECTURE.md">架构文档</a><a href="WORKLOADS.md">工作负载说明</a></p>
+</section>
+
+<section id="concepts" data-title="关键概念与术语" data-keywords="Job JobRun attempt execution_key queue tenant handler 毫核 资源">
+<span class="num">02 / VOCABULARY</span><h2>先分清这些对象</h2>
+<div class="table-wrap"><table><thead><tr><th>概念</th><th>在 Atlas 中的含义</th><th>一个例子</th></tr></thead><tbody>
+<tr><td>Job</td><td>任务定义，描述做什么、资源需求、超时、重试预算、Cron 和依赖。</td><td>每天执行一次 embedding 的模板。</td></tr>
+<tr><td>JobRun</td><td>一次逻辑运行的持久记录，可以经历多次 attempt。</td><td>该模板今天触发的运行 R1。</td></tr>
+<tr><td>attempt</td><td>一次租约领取后的执行尝试。重试或恢复会推进 attempt。</td><td>R1 的第 1 次尝试崩溃，第 2 次成功。</td></tr>
+<tr><td>execution_key</td><td>逻辑运行的稳定标识，自动重试、租约恢复、手动死信重试均保留。</td><td>同一个外部写操作跨重试使用同一幂等键。</td></tr>
+<tr><td>Worker</td><td>注册资源容量、定期心跳并执行指定 assignment 的进程。</td><td>4 核、8,192 MB 内存的执行器。</td></tr>
+<tr><td>Assignment</td><td>调度器把一个 run 指定给某 Worker，同时在事务中形成资源预留。</td><td>R1 指定给 worker-gpu-small，30 秒内等待领取。</td></tr>
+<tr><td>Lease</td><td>单次执行所有权的时间窗口，需要持续续期。</td><td>Worker 可以运行 attempt 2，直到数据库租约到期。</td></tr>
+<tr><td>queue / workload_type / name</td><td>queue 用于积压分类与配额；workload_type 描述任务类别；name 选择实际 handler。</td><td>queue=embedding，name=embedding。queue 名称不决定机器。</td></tr>
+<tr><td>tenant_id</td><td>从已验证 JWT 的 sub 派生，用于租户积压配额。</td><td>不同提交者各自计数，但当前 API 没有租户级数据隔离。</td></tr>
+</tbody></table></div>
+<p>CPU 的单位是 <strong>millicores</strong>：1,000 = 1 核，2,000 = 2 核。RAM 和 VRAM 字段使用 MB。Job 请求的 <code>required_gpu_memory_mb</code> 是<strong>每张卡</strong>的显存要求；Worker 的可用显存字段用于汇总可用量，还要单独检查单卡上限。</p>
+<p class="source">源码：<a href="../internal/model/model.go">共享领域模型</a><a href="RESOURCE_SCHEDULING.md">资源与调度语义</a></p>
+</section>
+
+<section id="architecture" data-title="全局架构与组件" data-keywords="api scheduler worker postgres redis minio s3 prometheus grafana jaeger 架构 数据流">
+<span class="num">03 / SYSTEM MAP</span><h2>三类服务，一个权威状态库</h2>
+<p class="section-intro">点击组件，查看它负责的事情、持久状态和源码入口。</p>
+<div class="arch" role="group" aria-label="可交互架构组件">
+<button data-component="api" aria-pressed="true"><strong>01 / API</strong><small>验证请求 → 接纳任务 → 查询与运维</small></button>
+<button data-component="scheduler" aria-pressed="false"><strong>02 / Scheduler</strong><small>选主 → 创建运行 → 匹配与分配</small></button>
+<button data-component="worker" aria-pressed="false"><strong>03 / Worker</strong><small>领取租约 → 执行 → 续期与写回</small></button>
+<button class="db" data-component="postgres" aria-pressed="false"><strong>↕ PostgreSQL · jobs / job_runs / workers / leases / reservations</strong><small>生命周期、归属和恢复的权威来源；三类服务都直接访问它</small></button>
+<button data-component="redis" aria-pressed="false"><strong>Redis</strong><small>API 读缓存与跨副本请求限流</small></button>
+<button data-component="artifact" aria-pressed="false"><strong>Artifacts</strong><small>Local / S3 / MinIO，大输入与输出</small></button>
+<button data-component="telemetry" aria-pressed="false"><strong>Observability</strong><small>Prometheus / Grafana / OTel / Jaeger</small></button>
+</div>
+<div class="panel arch-detail" id="component-detail" aria-live="polite"><h3>API：系统入口</h3><p>用 Chi 提供 REST 接口，验证 JWT、请求字段与资源需求，进行限流和事务积压检查，然后持久化 Job；提交成功不等于任务完成。入口：cmd/api/main.go。</p></div>
+<h3>最重要的数据流</h3>
+<div class="flow" aria-label="核心数据流"><span>Client</span><b>→</b><span>API → jobs</span><b>→</b><span>Scheduler → assigned run</span><b>→</b><span>Worker → lease</span><b>→</b><span>Handler → result / artifact</span></div>
+<div class="grid2"><div class="card"><h3>控制流：调度器决定位置</h3><p>Leader 查看候选任务与 Worker 清单，进行可行性过滤和策略评分，在事务里记录指定 Worker 并预留资源。Worker 不需要对调度器暴露一个接收任务的入站接口。</p></div><div class="card"><h3>执行流：Worker 主动拉取</h3><p>Worker 有执行槽位时，去 PostgreSQL 领取分配给自己的未过期运行；它不通过 API 领取任务，也不会任意竞争所有等待任务。这是一种“集中放置 + Worker 拉取”的混合设计。</p></div></div>
+<p class="source">依据：<a href="ARCHITECTURE.md">架构与所有权</a><a href="adr/0002-hybrid-scheduling.md">ADR 0002：混合调度</a><a href="../cmd/api/main.go">API 入口</a><a href="../cmd/scheduler/main.go">Scheduler 入口</a><a href="../cmd/worker/main.go">Worker 入口</a></p>
+</section>
+
+<section id="lifecycle" data-title="任务全生命周期演示" data-keywords="流程 状态机 queued scheduled assigned leased running succeeded retry crash dead canceled 租约">
+<span class="num">04 / A JOB'S JOURNEY</span><h2>逐步走完一次任务</h2>
+<p>选择一种情境，用“下一步”观察状态、attempt 和系统动作。下方是按源码语义制作的教学演示，时间经过为简化示意。</p>
+<div class="toolbar"><label for="scenario">情境</label><select id="scenario"><option value="success">正常完成</option><option value="retry">临时失败后重试</option><option value="crash">Worker 崩溃后恢复</option><option value="dead">耗尽重试 → 死信 → 手动重试</option><option value="cancel">运行中取消</option><option value="shutdown">SIGTERM 排空超时</option></select></div>
+<div class="state-track" id="state-track" aria-label="任务运行状态"></div>
+<div class="step-body" id="step-body" aria-live="polite"></div>
+<div class="toolbar print-hide"><button id="step-prev">← 上一步</button><button id="step-next" class="primary">下一步 →</button><button id="step-reset">从头演示</button><span class="caption" id="step-count"></span></div>
+<h3>把每一步对应到代码</h3>
+<div class="timeline"><article><h4>接纳 Job：先确认系统有能力排队</h4><p>API 校验 JSON、资源字段、Cron、JWT 与限流；事务检查全局、队列、租户积压。带 idempotency_key 的重复请求可返回已有 Job。</p></article><article><h4>Promotion：把定义变成可运行记录</h4><p>只处理 active 且到期、依赖满足、没有活跃 run 的定义。一次性任务只物化一次；周期任务可在后续周期生成新的 run。</p></article><article><h4>Dispatch：先恢复，再分配</h4><p>回收过期租约与 assignment，把已到时间的 queued run 转为 scheduled，再根据资源和策略分配给 Worker。</p></article><article><h4>Claim：指定 Worker 获得有期限的执行权</h4><p>数据库锁定候选记录，检查 assignment、Worker 活跃状态和资源；领取时推进 attempt，并建立租约。本地执行槽位约束并发数量。</p></article><article><h4>Execute：持续维护所有权</h4><p>Worker 根据 Job.name 选择 handler，带超时和可取消 context 执行。后台续租失败或收到取消时，停止把自己视为合法执行者。</p></article><article><h4>Finalize：数据库再次检查所有权</h4><p>成功写 result；失败根据预算延期重试或进入 dead。完成、失败和续期都需要核对 run、Worker、attempt、状态与有效租约。</p></article></div>
+<div class="callout"><strong>区分 Job 状态与 Run 状态：</strong>Job 的 active / paused / archived / canceled 描述定义是否继续产生工作；Run 的 queued / scheduled / assigned / leased / running / succeeded / failed / dead / canceled 描述一次逻辑运行。暂停定义不会自动撤销已经运行的 handler。</div>
+<p class="source">源码：<a href="../internal/scheduler/promoter.go">Promotion</a><a href="../internal/scheduler/policy.go">Dispatch</a><a href="../internal/worker/pool.go">Worker 生命周期</a><a href="../internal/store/postgres.go">数据库状态转换</a></p>
+</section>
+
+<section id="placement" data-title="资源匹配与调度策略" data-keywords="FirstFit LeastLoaded BestFit PriorityAware GPU 显存 碎片 priority aging 评分 策略">
+<span class="num">05 / PLACEMENT LAB</span><h2>任务会被放到哪台 Worker？</h2>
+<p>每种策略都必须先通过同一组资格检查：Worker 接受新工作且心跳新鲜；CPU 和 RAM 足够；GPU 数量、单卡显存、总可用显存和可选加速器类型满足请求。策略只在<strong>合格候选</strong>之间做选择。</p>
+<div class="table-wrap"><table><thead><tr><th>策略</th><th>选择依据</th><th>主要取舍</th></tr></thead><tbody><tr><td>FirstFit</td><td>按稳定 Worker ID 顺序，选择第一个合格者。</td><td>简单、可预测；顺序可能消耗稀缺大卡。</td></tr><tr><td>LeastLoaded</td><td>比较任务所需维度的归一化已用比例，取平均负载最低者。</td><td>倾向分散；可能提前用掉专用机器。</td></tr><tr><td>BestFit</td><td>比较放置后所需维度的归一化剩余容量，取平均 slack 最小者。</td><td>倾向紧凑放置；可能集中负载。</td></tr><tr><td>PriorityAware（默认）</td><td>优先级 + 等待老化 − 单卡显存剩余比例惩罚。</td><td>兼顾紧急性、等待和设备贴合；属于启发式。</td></tr></tbody></table></div>
+<div class="panel"><h3>单项任务放置计算器</h3><p class="caption">固定一份教学 Worker 清单，按策略源码的评分方式计算候选。它只展示一次选择，不模拟真实数据库竞争、整个候选队列或 Kubernetes。</p><div class="fields">
+<label>CPU / millicores<input id="req-cpu" type="number" min="0" max="64000" value="1000" step="500"></label>
+<label>RAM / MB<input id="req-ram" type="number" min="0" max="131072" value="1024" step="512"></label>
+<label>GPU 数量<input id="req-gpu" type="number" min="0" max="8" value="1" step="1"></label>
+<label>每张 GPU 显存 / MB<input id="req-vram" type="number" min="0" max="131072" value="4096" step="1024"></label>
+<label>加速器类型<select id="req-type"><option value="">不限类型</option><option value="sim-gpu">sim-gpu</option><option value="other-gpu">other-gpu（无匹配）</option></select></label>
+<label>任务优先级<input id="req-priority" type="number" min="-32768" max="32767" value="2" step="1"></label>
+<label>已等待 / 秒<input id="req-age" type="number" min="0" max="604800" value="60" step="60"></label>
+<label>放置策略<select id="req-policy"><option value="first-fit">FirstFit</option><option value="least-loaded">LeastLoaded</option><option value="best-fit">BestFit</option><option value="priority-aware" selected>PriorityAware</option></select></label>
+</div><div class="table-wrap"><table><thead><tr><th>Worker</th><th>可用 / 总 CPU</th><th>可用 / 总 RAM</th><th>GPU 清单</th><th>资格与评分</th></tr></thead><tbody id="placement-rows"></tbody></table></div><div class="winner" id="placement-result" aria-live="polite"></div></div>
+<h3>PriorityAware 的分数到底意味着什么？</h3>
+<pre><code>score = priority × 3600 + waiting_seconds − gpu_fragmentation_penalty
+gpu_fragmentation_penalty = (单卡容量 − 每卡请求) / 单卡容量
+// GPU 惩罚仅用于 GPU 请求，范围为 0 到 1；CPU 任务或未声明显存的 GPU 请求惩罚为 0。</code></pre>
+<p>优先级每增加 1 点，相当于多等 1 小时。等待时间不设上限，足够老的低优先级任务可以超过新来的高优先级任务。对同一个任务而言，优先级和等待时间对所有 Worker 相同，此时 GPU 惩罚会偏向显存更贴合的卡。这个规则不构成连续到达场景中的严格无饥饿证明。</p>
+<div class="callout warm"><strong>当前 GPU 模型：</strong>整卡预留、Worker 内 GPU 同型同容量。4 GB 请求也占用一整张卡；剩下的显存不能按当前模型再共享给另一任务。未实现 MIG、同卡共享和混合型号的逐卡清单。Worker labels 目前用于清单描述，不是放置约束。</div>
+<p class="source">源码：<a href="../internal/scheduler/policies.go">四种策略</a><a href="../internal/scheduler/policy.go">资格检查与评分</a><a href="RESOURCE_SCHEDULING.md">完整规则</a></p>
+</section>
+
+<section id="transactions" data-title="事务、预留与并发安全" data-keywords="事务 SQL SKIP LOCKED reservation fencing 行锁 超卖 资源预留 并发 数据库">
+<span class="num">06 / CONCURRENCY</span><h2>为什么不会把同一份资源分配两次？</h2>
+<p>调度器读到的可用容量只是快照。真正的承诺发生在 <code>AssignRun</code> 的事务中：先锁定 Worker，再锁定可分配的 run，重新读取当前预留和需求，确认可行后记录 assignment。另一个事务必须面对更新后的资源情况。</p>
+<div class="grid2"><div class="card"><h3>示例：16 GB Worker 与两项 12 GB 任务</h3><p>两个调度动作都可能先读到“16 GB 可用”。如果只靠内存计算，两项都会被接纳。Atlas 在 Worker 行锁保护下重新计算；第一项成功预留后，第二项再检查只能看到约 4 GB 余量，因此不能分配。</p></div><div class="card"><h3>预留来自状态，不是孤立计数器</h3><p>把分配给该 Worker 的 assigned 行，以及其 leased / running 行的请求相加。任务结束、assignment 过期或租约回收会改变这些行的归属或状态，预留随之释放，避免维护一份容易漂移的独立资源账本。</p></div></div>
+<h3>三个不同的并发保护点</h3>
+<div class="table-wrap"><table><thead><tr><th>保护点</th><th>实现思路</th><th>解决的问题</th></tr></thead><tbody><tr><td>分配事务</td><td>锁定 Worker 和 scheduled run，重新计算预留后更新。</td><td>避免同一 Worker 的容量被并发超额预留。</td></tr><tr><td>领取租约</td><td>指定 Worker 检查未过期 assignment，使用行锁与 SKIP LOCKED 原子转换。</td><td>跳过已被锁住的行，避免多个有效领取同时成功。</td></tr><tr><td>续期与结果写回</td><td>检查 Worker ID、attempt、允许状态和未过期租约。</td><td>拒绝旧尝试、旧持有者的迟到更新，即 fencing。</td></tr></tbody></table></div>
+<pre><code>BEGIN;
+  锁定 alive 且心跳新鲜的 Worker 行;
+  锁定到期的 scheduled run 行;
+  从 active assignments / leases 重新汇总资源预留;
+  如果资源足够：写入 assigned_worker_id 和 assignment_expires_at;
+COMMIT;
+// 上面是解释流程的伪代码；真实 SQL 见 internal/store/postgres.go。</code></pre>
+<p><code>SKIP LOCKED</code> 可以让竞争者跳过当前锁定的行，提高队列领取的并行性。它并不提供外部副作用的“只发生一次”语义；数据库正确性还依赖事务中的条件更新、资源复核与所有权检查。</p>
+<h3>本地还需要第二道保护</h3><p>Worker 使用缓冲 channel 限制同时执行的 handler 数量，默认 <code>WORKER_CONCURRENCY=4</code>；再用本地资源准入保护单进程。数据库预留负责跨进程一致性，本地保护负责进程内并发。资源声明属于调度账目，真实容器资源上限由 Kubernetes 的 requests / limits 约束。</p>
+<p class="source">源码：<a href="../internal/store/postgres.go">AssignRun / LeaseNextRun / fenced writes</a><a href="../internal/worker/admission.go">本地资源准入</a><a href="../internal/worker/pool.go">并发执行池</a></p>
+</section>
+
+<section id="reliability" data-title="选主、租约与故障恢复" data-keywords="advisory lock leader etcd heartbeat lease renewal janitor SIGTERM drain 崩溃 续期 心跳 取消 超时">
+<span class="num">07 / OWNERSHIP & RECOVERY</span><h2>机器消失后，系统怎样恢复？</h2>
+<h3>选主：减少重复调度，事务继续守住正确性</h3>
+<p>多个 Scheduler 副本竞争同一把 PostgreSQL session advisory lock。持锁副本执行 promotion 和 dispatch；连接消失后锁会释放，备用副本可竞选。连接中断也可能让某一轮调度处于领导权不确定的窗口，因此唯一性、资源行锁和租约校验仍必须独立成立。</p>
+<p>当前没有实现 etcd 选主。替换协调服务还需要考虑领导任期与数据库写入 fencing；只更换选主客户端无法让 PostgreSQL 自动识别过期 Leader。</p>
+<div class="grid3"><div class="card"><h3>Heartbeat / 心跳</h3><p>证明“这个 Worker 最近还在线”，并上报 CPU、RAM、GPU 与标签。默认新任务分配要求 30 秒内有心跳。它不续期单项任务。</p></div><div class="card"><h3>Assignment / 分配窗口</h3><p>给指定 Worker 领取任务的机会，TTL 为 30 秒。Worker 没有及时领取时，分配会回到队列，预留随之释放。</p></div><div class="card"><h3>Lease / 执行租约</h3><p>证明“这个 Worker 的这个 attempt 当前有执行权”。默认租期 30 秒，运行时按租期的一部分周期续租；续租失败会取消 handler context 并停止不确定所有权下的完成写入。</p></div></div>
+<h3>恢复过程</h3><p>Worker A 崩溃 → 心跳与续租停止 → 数据库中租约自然到期 → Scheduler 或 janitor 在事务中回收 → run 回 queued → 重新调度给 Worker B → B 以新的 attempt 领取。回收者只统计自己实际改变的行，避免多个清理进程重复计数。</p>
+<h3>取消、超时、关机是三件不同的事</h3>
+<div class="table-wrap"><table><thead><tr><th>触发</th><th>正在做什么</th><th>后续结果</th></tr></thead><tbody><tr><td>取消 Job</td><td>持久化取消意图；等待/分配中的 run 可直接取消，运行中的 Worker 在续租检查时把意图传播给 context。</td><td>停止为该定义产生新工作；取消可重复请求。忽略 context 的 handler 仍可能继续外部动作。</td></tr><tr><td>任务超时</td><td>handler 受到 timeout_seconds 对应的 context 截止时间约束。</td><td>按失败与重试预算处理；旧 attempt 的晚到结果不能覆盖新尝试。</td></tr><tr><td>Worker 收到 SIGTERM</td><td>停止新领取并上报 draining，宽限期内继续心跳与续租。</td><td>合作 handler 可正常完成；超出宽限期停止续租并取消执行，遗留工作由租约过期恢复。</td></tr></tbody></table></div>
+<div class="callout"><strong>默认排空配置：</strong>应用宽限期 20 秒；Kubernetes 终止总预算 45 秒。容器外层时间需要留出额外清理空间。自定义 handler 必须传播 context 并释放数据库连接，否则泄漏连接仍可能拖延进程关闭。</div>
+<p class="source">源码与决策：<a href="../internal/lock/postgres.go">PostgreSQL 选主</a><a href="../internal/worker/janitor.go">Janitor</a><a href="../internal/worker/pool.go">续租与排空</a><a href="../internal/store/cancellation.go">持久取消</a><a href="adr/0004-lease-and-heartbeat.md">ADR：租约与心跳</a><a href="adr/0005-postgres-election-and-etcd.md">ADR：选主与 etcd</a></p>
+</section>
+
+<section id="idempotency" data-title="重试、死信与幂等" data-keywords="at least once exactly once idempotency execution_key 副作用 重试 死信 退避 jitter">
+<span class="num">08 / DELIVERY SEMANTICS</span><h2>至少一次执行，怎样让副作用可靠？</h2>
+<p>最关键的故障窗口是：外部操作已经完成，但 Worker 在写入“任务成功”之前崩溃。数据库只知道 run 没有成功，于是必须恢复重试。这能避免工作永久丢失，但可能重复外部操作。</p>
+<div class="flow"><span>写入外部副作用</span><b>→</b><span>进程崩溃</span><b>→</b><span>成功状态未记录</span><b>→</b><span>相同 execution_key 再次执行</span></div>
+<div class="grid2"><div class="card"><h3>提交幂等：防止创建重复定义</h3><p><code>idempotency_key</code> 位于创建 Job 请求中。再次提交同键通常返回已有定义。它解决客户端重发 HTTP 请求产生重复 Job 的问题，不代表每次运行的外部效果只发生一次。</p></div><div class="card"><h3>执行幂等：保护重复 attempt</h3><p><code>execution_key</code> 属于 JobRun，在恢复、自动重试和死信手动重试时保持稳定。下游需要真正实现去重，或把副作用与幂等记录纳入同一事务。</p></div></div>
+<p>内置 <code>idempotent_record</code> 把数据库副作用与 <code>execution_idempotency</code> 结果在同一事务中提交；后续相同键读取原结果。<code>http_call</code> 会对修改型请求发送 <code>Idempotency-Key</code>，但目标服务必须实现这个协议。租约不能撤销已经发生的外部效果，也不能物理阻止忽略 context 的旧 handler。</p>
+<h3>失败后的退避</h3>
+<pre><code>base = min(1s × 2^(attempt − 1), 5min)
+delay = base + uniform(0, base × 0.2)
+// 默认参数；正向 jitter 在指数上限之后添加。
+// 因此最终 delay 可接近 6min，而不严格封顶在 5min。</code></pre>
+<p>重试把下一次可运行时间推到未来，避免故障瞬间形成同步重试洪峰。Job 默认 <code>max_attempts=5</code>；Worker 可配置更严格的全局尝试上限。耗尽预算后进入 dead，并创建死信记录。</p>
+<div class="table-wrap"><table><thead><tr><th>死信操作</th><th>行为</th><th>需要理解的后果</th></tr></thead><tbody><tr><td>查看</td><td>列出失败原因、关联 run 与 payload。</td><td>用于排查 handler、配置与下游错误。</td></tr><tr><td>重试</td><td>把同一个 run 重新排队并重置 attempt，删除对应死信记录。</td><td>保留 execution_key；需重新通过积压配额；已取消的父 Job 不能重试。</td></tr><tr><td>丢弃</td><td>删除死信记录，run 保留终态 dead。</td><td>便于运维清理，同时保留运行审计。</td></tr></tbody></table></div>
+<p class="source">源码与决策：<a href="../internal/worker/retry.go">退避计算</a><a href="../internal/store/idempotency.go">事务幂等</a><a href="../internal/worker/handlers.go">示例 handler</a><a href="../internal/store/deadletters.go">死信操作</a><a href="adr/0003-at-least-once.md">ADR：至少一次</a></p>
+</section>
+
+<section id="data" data-title="数据库设计与迁移" data-keywords="schema 数据表 索引 migrations JSONB SQL jobs job_runs workers dependencies execution_idempotency">
+<span class="num">09 / DATA MODEL</span><h2>数据怎么组织？</h2>
+<svg class="inline-svg" viewBox="0 0 900 250" role="img" aria-label="Job 定义与 JobRun 一对多，Worker 关联多项运行，JobRun 关联死信和幂等记录">
+<path class="connector" d="M220 80H342 M558 80H680 M450 112V172 M780 172V140H510V113 M342 200H220"/>
+<rect class="accent" x="20" y="45" width="200" height="68" rx="9"/><text x="120" y="75" text-anchor="middle" font-size="18">jobs</text><text x="120" y="98" text-anchor="middle" font-size="12">定义 / 资源 / Cron</text>
+<rect class="accent" x="342" y="45" width="216" height="68" rx="9"/><text x="450" y="75" text-anchor="middle" font-size="18">job_runs</text><text x="450" y="98" text-anchor="middle" font-size="12">状态 / attempt / assignment / lease</text>
+<rect class="node" x="680" y="45" width="200" height="68" rx="9"/><text x="780" y="75" text-anchor="middle" font-size="18">workers</text><text x="780" y="98" text-anchor="middle" font-size="12">能力 / 心跳 / 可用资源</text>
+<rect class="node" x="342" y="172" width="216" height="60" rx="9"/><text x="450" y="198" text-anchor="middle" font-size="15">execution_idempotency</text><text x="450" y="218" text-anchor="middle" font-size="12">每个 execution_key 一份结果</text>
+<rect class="node" x="680" y="172" width="200" height="60" rx="9"/><text x="780" y="207" text-anchor="middle" font-size="16">dead_letters → job_runs</text>
+<rect class="node" x="20" y="172" width="200" height="60" rx="9"/><text x="120" y="207" text-anchor="middle" font-size="15">idempotent_handler_effects</text>
+<text x="280" y="68" text-anchor="middle" font-size="12">1 : N</text><text x="620" y="68" text-anchor="middle" font-size="12">N : 1</text>
+</svg>
+<p class="caption">示意图展示主要逻辑关系；dead_letters 通过 job_run_id 指向运行，幂等表通过 execution_key 关联。Job 间依赖另存为关系表。</p>
+<div class="table-wrap"><table><thead><tr><th>记录</th><th>关键字段与用途</th></tr></thead><tbody><tr><td>jobs</td><td>name、payload(JSONB)、cron_expr、priority、queue、tenant_id、资源需求、max_attempts、timeout_seconds、status、idempotency_key、W3C trace context。</td></tr><tr><td>job_dependencies</td><td>任务定义之间的依赖边。调度时要求每个上游的最新 run 为 succeeded。</td></tr><tr><td>job_runs</td><td>job_id、execution_key、status、attempt、scheduled_at、assigned_worker_id、assignment_expires_at、leased_by、lease_expires_at、result/error、cancel_requested_at。</td></tr><tr><td>workers</td><td>稳定 ID、主机名、状态、last_heartbeat_at、CPU/RAM/GPU 容量、GPU 型号和 labels。预留与可用资源由运行记录计算。</td></tr><tr><td>dead_letters</td><td>run 关联、失败原因、payload、创建时间。</td></tr><tr><td>execution_idempotency</td><td>execution_key 主键、已提交结果和完成时间；与示例数据库效果共同事务提交。</td></tr><tr><td>schema_migrations</td><td>已经应用的迁移版本与时间；启动迁移使用独立 advisory lock 避免多副本并发 DDL。</td></tr></tbody></table></div>
+<h3>七个迁移展示项目演进</h3>
+<div class="grid2"><div class="card"><ol><li><code>0001_init.sql</code>：基础 Job、run、Worker 与死信。</li><li><code>0002_resource_workloads.sql</code>：CPU、RAM、GPU 资源模型与校验约束。</li><li><code>0003_scheduler_assignment.sql</code>：加入 assignment；旧 pending 状态迁移为 queued。</li><li><code>0004_execution_idempotency.sql</code>：稳定 execution_key 与事务幂等账本。</li></ol></div><div class="card"><ol start="5"><li><code>0005_job_cancellation.sql</code>：持久取消请求。</li><li><code>0006_queue_backpressure.sql</code>：queue / tenant 字段与积压索引。</li><li><code>0007_job_trace_context.sql</code>：jobs / runs 持久化 traceparent / tracestate。</li></ol><p class="caption">理解当前状态必须顺序阅读所有迁移；0001 中的初始 pending 不是当前生命周期。</p></div></div>
+<p>索引针对 scheduled 候选排序、指定 Worker 的 assigned 工作、租约到期和活跃积压等访问路径。Keyset 分页避免固定第一页遮蔽后续可行任务与大 OFFSET，但每轮遍历和事务提交的工作量仍随 backlog 增长。</p>
+<p class="source">源码：<a href="../migrations/0001_init.sql">初始 schema</a><a href="../migrations/0003_scheduler_assignment.sql">分配迁移</a><a href="../migrations/0006_queue_backpressure.sql">积压索引</a><a href="../internal/store/migrate.go">迁移执行器</a></p>
+</section>
+
+<section id="api" data-title="API、鉴权与背压" data-keywords="REST endpoints JWT HS256 auth 401 429 503 限流 租户 配额 backpressure 提交">
+<span class="num">10 / API & ADMISSION</span><h2>对外提供哪些能力？</h2>
+<p>API 基址默认 <code>http://localhost:8080</code>。所有 <code>/v1</code> 路由要求共享密钥签发的 HS256 JWT；没有登录接口。已签名的 sub 用于积压配额归属，当前接口仍是广权限管理 API，没有逐任务或逐租户的授权隔离。</p>
+<div class="table-wrap"><table><thead><tr><th>方法与路径</th><th>能力</th><th>关键行为</th></tr></thead><tbody>
+<tr><td>POST /v1/jobs</td><td>创建一次性 / Cron 任务</td><td>新建 201；幂等复用 200；请求体上限 64 KB。</td></tr><tr><td>GET /v1/jobs</td><td>按状态分页查看定义</td><td>limit 默认 50，上限 200；支持 offset。</td></tr><tr><td>GET /v1/jobs/{id}</td><td>查看定义</td><td>不存在返回 404。</td></tr><tr><td>POST /v1/jobs/{id}/pause</td><td>暂停后续 promotion</td><td>不等同于取消运行中的任务。</td></tr><tr><td>POST /v1/jobs/{id}/resume</td><td>恢复定义</td><td>canceled / archived 为终态，不能恢复。</td></tr><tr><td>POST /v1/jobs/{id}/cancel</td><td>持久取消</td><td>传播到执行 context，重复请求安全。</td></tr><tr><td>GET /v1/jobs/{id}/runs</td><td>查看历史运行</td><td>不存在的 Job ID 返回空列表。</td></tr><tr><td>GET /v1/runs/{id}</td><td>查看单次逻辑运行</td><td>包含状态、attempt、分配和租约信息。</td></tr><tr><td>GET /v1/workers</td><td>查看能力与预留</td><td>可用资源由数据库当前活跃记录推导。</td></tr><tr><td>GET /v1/dead-letters</td><td>分页查看死信</td><td>包含失败原因与 run。</td></tr><tr><td>POST /v1/dead-letters/{id}/retry</td><td>重新入队</td><td>保留 execution_key；受背压与取消状态约束。</td></tr><tr><td>DELETE /v1/dead-letters/{id}</td><td>丢弃死信</td><td>204；保留运行的 dead 终态。</td></tr><tr><td>GET /healthz</td><td>进程存活检查</td><td>免鉴权；它不是完整的数据库就绪检查。</td></tr><tr><td>GET /metrics</td><td>Prometheus 指标</td><td>免鉴权，不经过业务路由的限流。</td></tr>
+</tbody></table></div>
+<h3>两层流量控制解决不同的问题</h3>
+<div class="grid2"><div class="card"><h3>请求限流</h3><p>默认每 IP 每秒 20 次、突发桶 40。配置 Redis 后，多个 API 副本共享令牌桶；Redis 限流不可用时请求返回 503，不退化为各副本独立配额。</p></div><div class="card"><h3>队列背压</h3><p>默认全局积压 10,000、每 queue 2,500、每 tenant 1,000。事务检查接纳容量，超过则 429。计入已接收但尚未物化的一次性任务，避免提交与 promotion 之间绕过限制。</p></div></div>
+<p>API 和 Scheduler 共享数据库时，积压配置必须一致。监控中的“ready queue depth”与接纳用积压口径不同：前者排除执行中和未来退避，后者用于约束系统中尚未完成的接纳工作。不要拿一个指标代替另一个配额。</p>
+<div class="table-wrap"><table><thead><tr><th>HTTP 状态</th><th>典型含义</th></tr></thead><tbody><tr><td>400 / 401 / 404</td><td>参数非法 / JWT 缺失或无效 / 指定记录不存在。</td></tr><tr><td>409</td><td>终态冲突或并发幂等键冲突。</td></tr><tr><td>429</td><td>请求令牌桶或积压配额已满，结合响应判断来源。</td></tr><tr><td>500 / 503</td><td>存储等内部错误 / Redis 分布式限流不可用。5xx 细节记在服务日志中。</td></tr></tbody></table></div>
+<p class="source">依据：<a href="API.md">完整 API 参考</a><a href="openapi.yaml">OpenAPI schema</a><a href="../internal/api/router.go">路由清单</a><a href="../internal/api/auth.go">JWT 与 tenant</a><a href="../internal/store/backpressure.go">事务背压</a><a href="../internal/api/ratelimit.go">限流</a></p>
+</section>
+
+<section id="workloads" data-title="Handler 与大文件存储" data-keywords="embedding inference batch_transform http_call echo sleep artifact s3 minio local 输入输出 handler">
+<span class="num">11 / WORKLOADS & ARTIFACTS</span><h2>任务的业务逻辑在哪里？</h2>
+<p>基础设施负责调度与执行保障，handler 决定任务本身做什么。Worker 通过 <code>RegisterHandler(jobName, handler)</code> 建立注册表，Job 的 <code>name</code> 选择实现；<code>workload_type</code> 不会自动补充资源需求。</p>
+<div class="table-wrap"><table><thead><tr><th>Handler</th><th>实际行为</th><th>主要用途</th></tr></thead><tbody><tr><td>echo</td><td>把 payload 放入结果。</td><td>最小提交与执行验证。</td></tr><tr><td>sleep</td><td>按 payload.seconds 等待并响应 context。</td><td>展示超时、续租、取消和排空。</td></tr><tr><td>http_call</td><td>执行指定 HTTP 请求，读取有限响应；修改型请求传幂等键。</td><td>远程服务调用示例。</td></tr><tr><td>idempotent_record</td><td>在同一 PostgreSQL 事务中记录效果与结果。</td><td>展示跨重试的事务去重边界。</td></tr><tr><td>embedding</td><td>读取 texts，计算确定性的 feature-hash 向量。</td><td>模拟 embedding 基础设施输入输出。</td></tr><tr><td>inference</td><td>读取 texts，运行小型模拟分类器。</td><td>演示推理任务的资源放置，不运行 GPU 模型。</td></tr><tr><td>batch_transform</td><td>读取 JSONL / 文本记录，执行受限 CPU 转换。</td><td>批处理与 artifact 模式。</td></tr></tbody></table></div>
+<h3>为什么把大输入输出放到 artifact store？</h3>
+<p>JSONB 保留轻量元数据，较大的文件用 URI 引用。内置 AI 示例读取 <code>payload.input_uri</code>，把完整输出写到 artifact store，最终 result 中保留 <code>output_uri</code>、计数与模型标签。默认单对象读写上限为 16 MiB。</p>
+<div class="grid2"><div class="card"><h3>local://</h3><p>文件位于 <code>ARTIFACT_LOCAL_DIR</code> 下的相对对象路径。适合同一个 Worker 可以直接访问这些文件的本地演示；多机器部署需要确保共享可见性。</p></div><div class="card"><h3>s3://</h3><p>S3 或 MinIO 为多个 Worker 提供共享对象访问。配置 bucket、可选 endpoint、区域和 SDK 凭据。Compose 的 artifacts profile 可启动 MinIO 与示例桶。</p></div></div>
+<div class="code-wrap"><pre><code>{
+  "name": "embedding",
+  "queue": "embedding",
+  "workload_type": "embedding",
+  "required_cpu_millis": 2000,
+  "required_memory_mb": 4096,
+  "payload": {
+    "input_uri": "s3://atlas-artifacts/inputs/input.json"
+  }
+}</code></pre></div>
+<p>这个示例需要先上传 <code>{"texts":["hello","world"]}</code> 到对应对象，并让 Worker 使用 S3 backend。重复执行可能重写相同对象键；artifact 写入本身没有把整个任务变成 exactly-once。</p>
+<p class="source">源码：<a href="../internal/worker/handlers.go">通用 handlers</a><a href="../internal/worker/ai_handlers.go">AI 示例 handlers</a><a href="../internal/artifact/artifact.go">ArtifactStore 接口</a><a href="WORKLOADS.md">工作负载与存储指南</a></p>
+</section>
+
+<section id="observability" data-title="缓存、指标与分布式追踪" data-keywords="redis cache singleflight replica OTel Jaeger Prometheus Grafana tracing traceparent metrics 监控 缓存">
+<span class="num">12 / SEE THE SYSTEM</span><h2>怎样看清一次请求和整个集群？</h2>
+<h3>先理解缓存的位置</h3><p>Redis 只包装 API 的 GetJob / GetRun 读路径。Job 默认缓存 30 秒，状态写入后主动失效；Run 只对 succeeded / canceled 缓存 1 小时，dead 不缓存，因为操作员可以重试。Singleflight 合并同一个键的并发缓存未命中。状态提交到失效之间存在短暂读陈旧窗口。</p>
+<p>Scheduler 与 Worker 的权威操作直接访问 PostgreSQL 主库，不能由缓存授权执行。可选只读副本用于部分查询，可能出现复制延迟；它不能承担 assignment、续租或结果确认。</p>
+<h3>分布式追踪：HTTP 结束后，任务的 trace 继续</h3>
+<div class="flow"><span>POST /v1/jobs</span><b>→</b><span>PromoteJob / CreateRun</span><b>→</b><span>Schedule / Assign</span><b>→</b><span>Lease / executeOne</span><b>→</b><span>handler / result.persist</span></div>
+<p>把 W3C <code>traceparent</code> / <code>tracestate</code> 持久化到 Job 与 Run，连接 HTTP、异步调度和跨进程执行。每个 attempt 有自己的 span，重试与恢复保留 trace 身份。JSON 请求体不能指定这些内部字段；payload 和 baggage 不进入持久 context。</p>
+<p>三个服务都设置 <code>OTEL_EXPORTER_OTLP_ENDPOINT=jaeger:4318</code>，使用 OTLP/HTTP 导出；这里是 host:port，不带协议前缀。Collector 保存 span 的时间与 Job 保留时间相互独立，延迟任务可能超出 trace 保留期。</p>
+<div class="table-wrap"><table><thead><tr><th>信号</th><th>含义 / 使用方式</th><th>常见误读</th></tr></thead><tbody><tr><td>atlas_job_queue_depth</td><td>按 queue 和 CPU/GPU 类别统计已 ready、尚未执行的工作。</td><td>排除未来退避与执行中任务，不等于接纳积压配额。</td></tr><tr><td>atlas_job_queue_wait_seconds</td><td>每次 attempt 的 ready-to-lease 等待；一次性首试包括提交到 promotion。</td><td>重试退避不计为 ready 等待；与基准报告的 timestamp-ready wait 定义分开阅读。</td></tr><tr><td>atlas_worker_utilization</td><td>预留容量 / 声明容量。</td><td>不是 nvidia-smi GPU 使用率或物理 CPU 利用率。</td></tr><tr><td>atlas_jobs_failed_total</td><td>已经持久化的失败尝试，包含将来还能重试的失败。</td><td>不等于最终失败的 Job 数量。</td></tr><tr><td>atlas_observability_up</td><td>数据库快照是否成功。</td><td>快照失败时不应把缺失数据当零积压。</td></tr><tr><td>retry / dead_letter / lease_expired counters</td><td>持久转换成功的重试、死信与实际回收数量。</td><td>进程事件计数与全局快照 gauge 的聚合方式不同。</td></tr></tbody></table></div>
+<h3>多个 Scheduler 暴露同一全局快照，怎么聚合？</h3>
+<pre><code>sum(max by (queue, resource_class) (
+  atlas_job_queue_depth{resource_class="cpu"}
+    and on (job, instance) (up == 1)
+    and on (job, instance) (atlas_observability_up == 1)
+))</code></pre>
+<p>同一全局 gauge 的副本先用 max 去重，再 sum 不同队列。进程本地事件 counter / histogram 才跨进程求和。Grafana 提供 Atlas Overview、Scheduler Overview、Worker Fleet、Failures 四个 dashboard。</p>
+<div class="callout"><strong>仓库中的历史追踪证据：</strong>2026-09-30 的实际多进程运行从 Jaeger 取回了包含 api / scheduler / worker 的 37 个 span。它支持该次本地链路被实际导出；本页没有重新启动这一环境。</div>
+<p class="source">依据：<a href="../internal/cache/cache.go">缓存策略</a><a href="OBSERVABILITY.md">指标定义与追踪</a><a href="OBSERVABILITY-VERIFICATION.md">实际导出验证记录</a><a href="../internal/store/observability.go">数据库快照</a></p>
+</section>
+
+<section id="performance" data-title="性能实验与瓶颈" data-keywords="benchmark throughput p95 9000 97.2 88.6 scaling load 性能 压测 曲线 扩展">
+<span class="num">13 / MEASURED BEHAVIOR</span><h2>性能：多加 Worker 能快多少？</h2>
+<p>仓库保留了 2026-09-30 的本地实验：30 次完整 trial，共 9,000 项任务，全部接纳且首次 attempt 成功；另有 900 项 polling probe。主要条件是 50 ms 模拟等待 handler、每 Worker 4 个槽位、每项预留 1 核与 128 MB、真实 HTTP API / PostgreSQL / Redis。</p>
+<div class="panel"><div class="toolbar"><button id="chart-throughput" aria-pressed="true">执行吞吐</button><button id="chart-wait" aria-pressed="false">P95 ready 等待</button><span class="caption">CPU Worker 轴 · BestFit · 三次 300-job trial 的中位数</span></div><svg class="chart" id="benchmark-chart" viewBox="0 0 800 310" role="img" aria-labelledby="chart-title chart-description"><title id="chart-title">Worker 数量与执行吞吐</title><desc id="chart-description">一到十六个 Worker 的本地模拟任务实验数据，完整数值见下表。</desc></svg><p class="caption" id="chart-note">执行吞吐按整批任务从第一次提交到全部完成的墙钟时间计算，不是稳态完成速率。</p></div>
+<div class="table-wrap"><table><thead><tr><th>Workers</th><th>提交 / 秒</th><th>执行 / 秒</th><th>P95 ready 等待</th><th>平均 DB CPU 核数</th><th>采样锁等待比例</th></tr></thead><tbody><tr><td>1</td><td>415.6</td><td>25.0</td><td>10.492 s</td><td>0.117</td><td>0.053</td></tr><tr><td>2</td><td>423.4</td><td>42.7</td><td>5.506 s</td><td>0.192</td><td>0.088</td></tr><tr><td>4</td><td>414.6</td><td>65.2</td><td>3.028 s</td><td>0.311</td><td>0.117</td></tr><tr><td>8</td><td>394.2</td><td>88.6</td><td>2.064 s</td><td>0.520</td><td>0.179</td></tr><tr><td>16</td><td>382.8</td><td>97.2</td><td>2.122 s</td><td>0.810</td><td>0.173</td></tr></tbody></table></div>
+<h3>曲线告诉我们什么？</h3>
+<p>从 8 增加到 16 个 Worker，整批执行吞吐仅增加约 9.8%，DB CPU 反而增加约 56%，P95 等待没有改善。更多 Worker 增加轮询、领取、心跳、续租与数据库协调。数据支持“扩容收益递减”，但不能仅凭这些采样就断言连接耗尽或整机 CPU 饱和。</p>
+<div class="grid2"><div class="card"><h3>Polling probe</h3><p>保持 8 个 Worker，将 Scheduler 轮询从 100 ms 改为 20 ms：中位吞吐 88.6 → 101.1 / 秒，P95 等待 2,064 → 1,841 ms。DB CPU 0.520 → 0.557 核，采样锁等待 0.179 → 0.257。</p><p class="caption">支持轮询节奏是影响因素之一，同时暴露协调成本；不能据此分配每种瓶颈的精确百分比。</p></div><div class="card"><h3>FirstFit 与 BestFit</h3><p>70% CPU、20% 小 GPU、10% 大 GPU 的混合任务：FirstFit 54.0 / 秒，BestFit 51.5 / 秒；BestFit 的 stranded VRAM 中位值更低（18,261 → 15,315 MB），但吞吐没有提高。</p><p class="caption">只有三次重复且区间重叠，不能宣称 BestFit 全面更优；预留比例也不是硬件计算效率。</p></div></div>
+<h3>把测量口径讲清楚</h3><ul><li><strong>环境：</strong>共享 WSL2 主机，6 个逻辑 CPU、约 15.6 GiB；Go 1.26.5、PostgreSQL 18.6、Redis 8.0.5。不是独占压测机。</li><li><strong>统计：</strong>每配置 3 次、每次 300 项，seed 608 / 609 / 610。表格为中位值，原图误差线为观测 min / max，不是置信区间。</li><li><strong>指标：</strong>提交速率与整批执行速率不同；报告中的 ready wait 是 scheduled_at 到 started_at，调度延迟是 jobs.created_at 到 assigned_at。</li><li><strong>控制：</strong>每次在独立受控 schema 清空历史后开始。早期保留历史的诊断实验单独保存，不能混进主结果。</li><li><strong>限制：</strong>handler 是模拟等待；未覆盖真实 GPU、长期饱和、数据库重启/故障转移或线上 Kubernetes 扩容。</li></ul>
+<p>可能的改进方向是测量 SQL 与连接池等待、改进积压统计索引、评估批量 promotion / assignment、减少无效轮询。改变全局接纳锁时，必须继续保持配额不被并发绕过。</p>
+<p class="source">证据：<a href="BENCHMARKS.md">基准报告</a><a href="benchmarks/2026-09-30/scaling/trials.csv">Scaling 原始 trial</a><a href="benchmarks/2026-09-30/mixed/trials.csv">策略原始 trial</a><a href="benchmarks/2026-09-30/plots/summary.json">图表摘要</a><a href="EXPERIMENT-RUNBOOK.md">复现实验指南</a></p>
+</section>
+
+<section id="verification" data-title="测试与证据边界" data-keywords="tests race chaos fault injection crash 41 assertions 37 spans 集成测试 验证">
+<span class="num">14 / EVIDENCE</span><h2>哪些能力实际被验证过？</h2>
+<p>下面归纳仓库保留的验证记录与测试覆盖。本次交付核对的是本地源码、文档与 HTML；没有重新运行数据库集成、故障注入或历史压测。</p>
+<div class="table-wrap"><table><thead><tr><th>验证层</th><th>已有证据 / 覆盖</th><th>不能直接推导的结论</th></tr></thead><tbody><tr><td>单元与 race 测试</td><td>资源匹配、策略评分、重试、续租、取消、并发池、排空；历史完整 go test -race、vet、lint 记录通过。</td><td>不自动等于任意生产部署都可靠。</td></tr><tr><td>真实数据库集成</td><td>迁移、事务预留、并发 assignment / claim、旧 attempt fencing、幂等和背压。</td><td>不证明任意外部效果 exactly-once。</td></tr><tr><td>进程级 chaos</td><td>7 组故障、41 项断言；真实 API / Scheduler / Worker 进程配合 PostgreSQL 与 Redis。</td><td>依赖传输中断不等于数据库重启、磁盘故障或任意网络分区。</td></tr><tr><td>追踪导出</td><td>实际 Jaeger 多进程链路，成功 trace 有 37 个 span。</td><td>不证明长期保留、采样和大规模采集能力。</td></tr><tr><td>Kubernetes 配置</td><td>core、NVIDIA overlay、KEDA 的 Kustomize 渲染与结构检查。</td><td>不等于已在真实集群运行、扩容或执行 GPU 模型。</td></tr></tbody></table></div>
+<h3>七组故障的预期行为</h3>
+<ol><li><strong>副作用提交后 SIGKILL：</strong>相同 execution_key 恢复，事务保护的副作用表最终只有一条效果。</li><li><strong>持有租约的 Worker 消失：</strong>租约到期后新 Worker 执行 attempt 2。</li><li><strong>Scheduler Leader 被杀：</strong>连接锁释放，另一副本接管，新任务继续完成。</li><li><strong>handler 超时：</strong>取消首试、按策略重试，只接受当前 attempt 的结果。</li><li><strong>PostgreSQL 传输断开：</strong>创建返回 500 且不插入半成品；连接恢复后可接收并执行。</li><li><strong>Redis 传输断开：</strong>限流路径返回 503 且不创建任务；恢复后继续。</li><li><strong>SIGTERM：</strong>合作任务在宽限期内完成；忽略 context 的任务不能迟到写回，租约过期后由新进程恢复。</li></ol>
+<p class="source">证据：<a href="FINAL-VERIFICATION.md">最终验收记录</a><a href="CHAOS.md">故障验证</a><a href="benchmarks/2026-09-30/chaos/report.json">41 项断言报告</a><a href="TESTING.md">测试指南</a><a href="OBSERVABILITY-VERIFICATION.md">追踪验证</a></p>
+</section>
+
+<section id="run" data-title="本地启动与完整操作" data-keywords="Docker Compose powershell token JWT 环境变量 启动 运行 安装 使用 快速开始 localhost">
+<span class="num">15 / RUN IT</span><h2>在本地走通第一项任务</h2>
+<p>先安装并启动 Docker Engine / Docker Desktop，在项目根目录执行。下面是操作指南，页面不会自动执行这些命令。</p>
+<h3>1. 启动基础栈</h3><div class="code-wrap"><pre><code>docker compose up --build</code></pre></div>
+<p>Compose 包含 PostgreSQL 主库与只读副本、Redis、三个 Atlas 服务，以及 Prometheus / Grafana / Jaeger。开发示例提供默认凭据；共享环境应替换配置。API 启动会顺序运行迁移，Worker 无需通过 API 执行任务。</p>
+<div class="table-wrap"><table><thead><tr><th>入口</th><th>地址 / 本机端口</th><th>用途</th></tr></thead><tbody><tr><td>API</td><td><a href="http://localhost:8080/healthz">localhost:8080/healthz</a></td><td>检查进程存活，业务路径为 /v1。</td></tr><tr><td>Grafana</td><td><a href="http://localhost:3000">localhost:3000</a></td><td>查看预置 dashboard。</td></tr><tr><td>Jaeger</td><td><a href="http://localhost:16686">localhost:16686</a></td><td>搜索跨服务 Job trace。</td></tr><tr><td>Prometheus</td><td><a href="http://localhost:9093">localhost:9093</a></td><td>查询队列与 Worker 指标。</td></tr><tr><td>服务 metrics</td><td>9090 / 9091 / 9092</td><td>API / Worker / Scheduler 的主机映射。</td></tr><tr><td>PostgreSQL / Replica / Redis</td><td>5432 / 5434 / 6379</td><td>Compose 映射，连接冲突时检查本机占用。</td></tr><tr><td>MinIO（可选）</td><td>9000 / 9001</td><td>对象接口 / 控制台，需启用 artifacts profile。</td></tr></tbody></table></div>
+<h3>2. 在 PowerShell 生成一个本地测试 JWT</h3><p class="caption">secret 必须与实际 API 配置相同。下面使用 Compose 中的默认开发值，有效期一小时，仅用于本地演示；没有向网页输入密钥的步骤。</p>
+<div class="code-wrap"><pre><code>function ConvertTo-Base64Url([byte[]]$Bytes) {
+  [Convert]::ToBase64String($Bytes).TrimEnd('=').Replace('+','-').Replace('/','_')
+}
+$secret = 'dev-secret-change-me'
+$now = [DateTimeOffset]::UtcNow.ToUnixTimeSeconds()
+$headerJson = '{"alg":"HS256","typ":"JWT"}'
+$claimsJson = @{ sub='local-demo'; iat=$now; exp=($now + 3600) } | ConvertTo-Json -Compress
+$header = ConvertTo-Base64Url ([Text.Encoding]::UTF8.GetBytes($headerJson))
+$claims = ConvertTo-Base64Url ([Text.Encoding]::UTF8.GetBytes($claimsJson))
+$unsigned = "$header.$claims"
+$hmac = [Security.Cryptography.HMACSHA256]::new([Text.Encoding]::UTF8.GetBytes($secret))
+try {
+  $signature = ConvertTo-Base64Url ($hmac.ComputeHash([Text.Encoding]::UTF8.GetBytes($unsigned)))
+  $token = "$unsigned.$signature"
+} finally { $hmac.Dispose() }
+$headers = @{ Authorization = "Bearer $token" }</code></pre></div>
+<h3>3. 提交、查询与查看 Worker</h3>
+<div class="code-wrap"><pre><code>$body = @{
+  name = 'echo'
+  queue = 'cpu-default'
+  payload = @{ message = 'hello Atlas' }
+  required_cpu_millis = 1000
+  required_memory_mb = 128
+  max_attempts = 3
+  timeout_seconds = 30
+  idempotency_key = [Guid]::NewGuid().ToString()
+} | ConvertTo-Json -Depth 5
+
+$job = Invoke-RestMethod -Method Post -Uri 'http://localhost:8080/v1/jobs' `
+  -Headers $headers -ContentType 'application/json' -Body $body
+$job.id
+
+# 等调度与执行推进后，可以重复查询下面的 runs。
+Invoke-RestMethod -Uri "http://localhost:8080/v1/jobs/$($job.id)/runs" -Headers $headers
+Invoke-RestMethod -Uri 'http://localhost:8080/v1/workers' -Headers $headers</code></pre></div>
+<p>预期先得到一个 Job ID，再在 runs 中看到推进到 succeeded 的运行与结果。默认轮询是 1 秒，提交响应不等待执行完成；若暂时返回空 runs，应检查 Scheduler 日志并稍后重查。</p>
+<h3>4. 扩展到对象输入输出</h3>
+<div class="code-wrap"><pre><code>$env:ARTIFACT_STORE = 's3'
+docker compose --profile artifacts up --build</code></pre></div>
+<p>MinIO 就绪后上传输入对象，再使用上一节的 embedding 请求。纯 echo 示例不需要 MinIO。</p>
+<h3>主要配置速查</h3>
+<div class="table-wrap"><table><thead><tr><th>配置</th><th>默认或用途</th></tr></thead><tbody><tr><td>DATABASE_URL / JWT_SECRET</td><td>数据库连接 / JWT 共享密钥。API 拒绝空密钥启动。</td></tr><tr><td>POLL_INTERVAL / LEASE_DURATION</td><td>共享配置默认 1s / 30s；历史压测使用不同参数。</td></tr><tr><td>SCHEDULING_POLICY</td><td>priority-aware；支持 first-fit、least-loaded、best-fit。</td></tr><tr><td>WORKER_CONCURRENCY</td><td>4；0 专门运行租约清理，不注册或领取执行工作。</td></tr><tr><td>WORKER_CPU_CAPACITY_MILLIS / WORKER_MEMORY_CAPACITY_MB</td><td>4000 / 8192，声明每个 Worker 容量。</td></tr><tr><td>WORKER_GPU_COUNT / WORKER_GPU_TYPE / WORKER_GPU_MEMORY_MB</td><td>0 / 空 / 0；需要明确配置模拟或真实设备能力。</td></tr><tr><td>WORKER_SHUTDOWN_GRACE_PERIOD</td><td>20s，应用排空时间。</td></tr><tr><td>MAX_QUEUE_DEPTH / PER_QUEUE_LIMIT / PER_TENANT_LIMIT</td><td>10000 / 2500 / 1000；所有 API 与 Scheduler 副本保持一致。</td></tr><tr><td>REDIS_ADDR / REPLICA_DATABASE_URL</td><td>可选 Redis 缓存与全局请求限流 / 可选只读副本。</td></tr><tr><td>ARTIFACT_STORE / ARTIFACT_MAX_BYTES</td><td>local 或 s3 / 默认 16,777,216 字节。</td></tr><tr><td>WORKER_RETRY_*</td><td>BASE_DELAY、MULTIPLIER、MAX_DELAY、JITTER、MAX_ATTEMPTS 覆盖重试策略。</td></tr></tbody></table></div>
+<p class="source">依据：<a href="../docker-compose.yml">Compose 配置</a><a href="../internal/config/config.go">配置加载</a><a href="../cmd/worker/main.go">Worker 专用配置与 handler 注册</a><a href="API.md">API 指南</a></p>
+</section>
+
+<section id="deployment" data-title="Kubernetes 与自动扩容" data-keywords="KEDA HPA GPU NVIDIA Kubernetes k8s Terraform AWS deployment 部署 弹性扩容">
+<span class="num">16 / DEPLOYMENT</span><h2>从本地进程到异构集群</h2>
+<div class="grid3"><div class="card"><h3>Core manifests</h3><p>部署 API、Scheduler、CPU 与 GPU Worker 池。CPU 池初始 2 副本，GPU 池 1 副本；API 使用 HPA，Worker 在未启用 KEDA 时保持初始副本数。</p></div><div class="card"><h3>NVIDIA overlay</h3><p>请求 nvidia.com/gpu: 1，使用节点标签选择合适型号。需要集群的 NVIDIA 驱动与 device plugin / GPU Operator，同时需要真正支持 GPU 的镜像和 handler。</p></div><div class="card"><h3>KEDA overlay</h3><p>通过 Prometheus CPU/GPU ready backlog 分别驱动两个 Worker 池。需要先安装 KEDA CRD 并设置可达的 Prometheus 地址。</p></div></div>
+<div class="code-wrap"><pre><code># 查看渲染结果：不修改集群
+kubectl kustomize k8s
+./k8s/validate.ps1
+
+# 部署前先准备数据库、secret、镜像与相应集群依赖
+kubectl apply -k k8s
+# 只有对应组件准备好，才选择下面的可选配置
+kubectl apply -k k8s/gpu-nvidia
+kubectl apply -k k8s/keda</code></pre></div>
+<p>KEDA 示例以每副本约 8 个 ready run 为目标；CPU 最少 2、最多 20，GPU 最少 1、最多 8。连续 3 次指标错误后使用保底副本行为；缺失数据按错误处理，避免监控故障被误认为空队列而缩容。</p>
+<p>CPU/GPU backlog 类别由任务资源请求决定，不由 queue 名称决定。CPU 任务仍可利用 GPU Worker 的空闲 CPU，因此两类扩容信号并不构成执行隔离。扩更多 Pod 还需要节点资源、数据库吞吐和连接预算支持。</p>
+<div class="callout warm"><strong>部署边界：</strong>默认 GPU Deployment 只声明模拟设备，不请求 NVIDIA 设备；核心 manifests 不创建数据库。Terraform 目录是 AWS ECS / RDS 等资源的骨架，需要用户提供网络、镜像与 secrets，仓库未声称它已经应用到真实 AWS 账户。</div>
+<p class="source">依据：<a href="KUBERNETES.md">Kubernetes 完整指南</a><a href="../k8s/base/worker-deployment.yaml">Worker 池</a><a href="../k8s/keda/scaledobjects.yaml">KEDA 配置</a><a href="../k8s/gpu-nvidia/worker-gpu.patch.yaml">NVIDIA patch</a><a href="../terraform/main.tf">Terraform 骨架</a></p>
+</section>
+
+<section id="source" data-title="源码阅读与扩展路线" data-keywords="源码 目录 packages 模块 阅读 Go 开发 扩展 handler policy test">
+<span class="num">17 / READ THE CODE</span><h2>按这个顺序读源码</h2>
+<div class="path-list"><div class="path-row"><b>01</b><div><a href="../internal/model/model.go">internal/model/model.go</a><p>先熟悉 Job、JobRun、Worker 与状态，理解 definition / logical run / attempt 的区别。</p></div></div><div class="path-row"><b>02</b><div><a href="../cmd/api/main.go">cmd/api/main.go</a> · <a href="../internal/api/handlers.go">internal/api/handlers.go</a><p>看配置、迁移、缓存与限流如何连接，再跟踪创建请求的验证和入库。</p></div></div><div class="path-row"><b>03</b><div><a href="../internal/scheduler/promoter.go">internal/scheduler/promoter.go</a> · <a href="../internal/scheduler/schedule.go">schedule.go</a><p>回答“何时能创建 run”：Cron、一次性任务、最新上游 run、活跃运行与分页。</p></div></div><div class="path-row"><b>04</b><div><a href="../internal/scheduler/policy.go">internal/scheduler/policy.go</a> · <a href="../internal/scheduler/policies.go">policies.go</a><p>回答“放到哪里”：恢复过期归属、ready 候选、Worker 资格与评分。</p></div></div><div class="path-row"><b>05</b><div><a href="../internal/store/postgres.go">internal/store/postgres.go</a><p>重点找 AssignRun、LeaseNextRun、ExtendLease、CompleteRun、ReclaimExpiredLeases，观察事务与条件更新。</p></div></div><div class="path-row"><b>06</b><div><a href="../internal/worker/pool.go">internal/worker/pool.go</a> · <a href="../internal/worker/admission.go">admission.go</a><p>理解执行槽位、局部资源检查、handler context、持续续租和关机排空。</p></div></div><div class="path-row"><b>07</b><div><a href="../internal/worker/retry.go">retry.go</a> · <a href="../internal/store/idempotency.go">idempotency.go</a> · <a href="../internal/store/cancellation.go">cancellation.go</a><p>跟踪失败、去重和取消如何跨进程保持语义。</p></div></div><div class="path-row"><b>08</b><div><a href="../integration/worker_concurrency_test.go">integration/worker_concurrency_test.go</a> · <a href="../scripts/experiments/main.go">scripts/experiments/main.go</a><p>用真实竞争测试与独立进程实验反过来检查设计，随后阅读 benchmark 原始数据。</p></div></div></div>
+<h3>如果要继续扩展这个项目</h3><div class="grid2"><div class="card"><h3>接入真实业务 handler</h3><ol><li>实现签名并注册名称；按业务声明资源需求。</li><li>向所有阻塞 I/O 传递 context，控制输入输出大小。</li><li>使用 execution_key 建立目的端原子幂等边界。</li><li>为真实模型准备镜像、硬件设备与共享 artifact store。</li></ol></div><div class="card"><h3>实现新调度策略</h3><ol><li>实现 SchedulingPolicy.SelectWorker，保留统一资格校验。</li><li>采用显式时间与稳定 tie-break，方便确定性测试。</li><li>用多种混合资源分布比较吞吐、等待与资源浪费。</li><li>保证最终 assignment 仍在数据库事务内复核。</li></ol></div></div>
+<p>本地开发使用 Go 1.26.5。普通检查可运行 <code>go test ./...</code>；真实服务测试需按测试指南设置可丢弃的 PostgreSQL / Redis。没有配置依赖时，部分集成检查可能跳过，因此要检查输出中的 skip，不能只看退出码。</p>
+<p class="source">进一步阅读：<a href="TESTING.md">测试配置与边界</a><a href="EXPERIMENT-RUNBOOK.md">实验复现</a><a href="../internal/store/store.go">Store 接口</a><a href="../go.mod">实际 Go 依赖</a></p>
+</section>
+
+<section id="tradeoffs" data-title="设计取舍与常见问答" data-keywords="为什么 PostgreSQL Redis etcd Kafka exactly once 优缺点 局限 原理 面试">
+<span class="num">18 / DESIGN JUDGMENT</span><h2>这个设计的价值与代价</h2>
+<div class="table-wrap"><table><thead><tr><th>选择</th><th>带来的好处</th><th>需要承担的代价</th></tr></thead><tbody><tr><td>PostgreSQL 作为权威状态与持久队列</td><td>任务、资源、租约和幂等记录可以在同一事务中协调，减少独立消息系统。</td><td>行锁、扫描、积压统计和轮询集中在数据库，数据库不可用会阻塞调度。</td></tr><tr><td>Leader 调度 + Worker 拉取</td><td>保留全局放置视角，无需给 Worker 暴露任务接收接口。</td><td>需要处理 assignment 到租约之间的过期窗口和两阶段归属。</td></tr><tr><td>资源声明与整卡预留</td><td>可解释、易验证、适合异构资源匹配演示。</td><td>不测量真实硬件负载，整卡模型可能浪费显存，不支持同卡共享。</td></tr><tr><td>至少一次 + execution_key</td><td>故障后可恢复工作，提供业务去重的稳定身份。</td><td>每个实际目的端都必须建立自己的幂等或事务约束。</td></tr><tr><td>共享 JWT 管理 API</td><td>本地和机器访问简单，sub 可用于配额。</td><td>缺少细粒度授权与租户数据隔离。</td></tr></tbody></table></div>
+<details open><summary>为什么不直接把所有任务丢给 Redis 队列？</summary><p>这个实现的中心问题是资源预留、运行状态和执行所有权的一致性。PostgreSQL 可以把它们放在一个事务边界里。Redis 在这里负责读缓存和请求限流；更换队列还要重新设计与数据库之间的状态同步和故障恢复。</p></details>
+<details><summary>有租约和行锁，为什么还可能重复执行？</summary><p>数据库可以拒绝旧结果，却无法撤回旧 handler 已经发出的外部动作。旧进程失去租约后仍可能没有及时停下，或者副作用已提交而成功记录未写入。execution_key 需要在目的端被原子去重。</p></details>
+<details><summary>Worker 心跳正常，就表示所有任务都正常吗？</summary><p>不表示。一个活着的进程可能有卡住的 handler。心跳用于 Worker 清单新鲜度，单项任务租约用于本次所有权，两者必须分开。</p></details>
+<details><summary>声明 required_gpu_count=1，就会运行 GPU 模型吗？</summary><p>它会影响资格检查和设备预留。是否真的执行 GPU 指令，还取决于设备是否由 Kubernetes 分配给容器、镜像是否包含运行时、handler 是否加载真实模型。默认示例没有完成这整条硬件链路。</p></details>
+<details><summary>换成 BestFit 就一定更快吗？</summary><p>策略在资源贴合、负载分散和等待之间做取舍。仓库的三次混合实验中，BestFit 减少了一些显存浪费，但吞吐中位数略低。不能从一个拓扑推导通用最优策略。</p></details>
+<details><summary>这个项目与 Taskflow 是什么关系？</summary><p>PROVENANCE 记录它最初基于 Manav0559/taskflow 的 64bb4d9d50bc61045f49abf2558a151c7e5973d8 快照。当前 README 描述了之后的资源模型、放置、执行协调与运维改动。介绍或展示时应区分初始来源和后续变更；具体个人贡献应结合提交历史核对。来源快照没有 LICENSE 文件，来源说明本身不授予许可。</p></details>
+<p class="source">设计决策：<a href="adr/0001-postgres-source-of-truth.md">ADR 0001：PostgreSQL</a><a href="adr/0002-hybrid-scheduling.md">ADR 0002：混合调度</a><a href="adr/0003-at-least-once.md">ADR 0003：投递语义</a><a href="PROVENANCE.md">来源记录</a></p>
+</section>
+
+<section id="reading" data-title="文档索引与自查清单" data-keywords="总结 文档 链接 索引 学习 清单 理解">
+<span class="num">19 / KEEP EXPLORING</span><h2>用这些问题检查自己的理解</h2>
+<div class="grid2"><div class="card"><ul class="checklist"><li>能否区分 Job、JobRun、attempt 和 execution_key？</li><li>能否解释 assigned 和 leased 之间为什么还要分一步？</li><li>能否画出两个 12 GB 任务竞争 16 GB Worker 的事务顺序？</li><li>能否解释心跳正常为什么仍需要续租？</li><li>能否指出副作用完成、状态未提交的崩溃窗口？</li></ul></div><div class="card"><ul class="checklist"><li>能否区分请求限流、接纳背压与 ready queue 指标？</li><li>能否解释 Worker 资源声明与真实容器限制的区别？</li><li>能否解释 gauge 副本用 max、事件 counter 用 sum？</li><li>能否说明 8 → 16 Worker 吞吐收益递减的证据与不确定性？</li><li>能否明确真实 GPU、KEDA 与生产容量尚未验证的范围？</li></ul></div></div>
+<h3>完整文档入口</h3><div class="doc-links"><a href="../README.md">项目 README</a><a href="ARCHITECTURE.md">架构与所有权</a><a href="RESOURCE_SCHEDULING.md">资源调度细节</a><a href="API.md">API 参考</a><a href="openapi.yaml">机器可读 OpenAPI</a><a href="WORKLOADS.md">工作负载与 artifact 示例</a><a href="OBSERVABILITY.md">指标、Dashboard 与追踪</a><a href="OBSERVABILITY-VERIFICATION.md">追踪导出验证</a><a href="BENCHMARKS.md">性能实验与原始数据</a><a href="CHAOS.md">进程故障验证</a><a href="TESTING.md">测试指南</a><a href="FINAL-VERIFICATION.md">最终验收证据</a><a href="KUBERNETES.md">Kubernetes / KEDA 指南</a><a href="EXPERIMENT-RUNBOOK.md">实验复现手册</a><a href="PROVENANCE.md">代码来源说明</a></div>
+<div class="end"><p>制作依据：D:\Workspace\Atlas 的本地代码与文档，HEAD 为 <code>58125a9</code>，核对日期 2026-10-16。历史运行数据日期为 2026-09-30，页面没有把它们当作本次运行结果。未查询远端最新部署状态。</p><p>此文件为独立 HTML：样式、交互与图表内嵌，无 CDN 或外部字体。保留在 docs 目录时，源码和文档相对链接可用；单独复制文件后，正文与演示仍可用，仓库链接需要原目录。打印可保存为 PDF。</p><a href="#top">回到顶部 ↑</a></div>
+</section>
+</main>
+<div class="toast" id="toast" role="status" hidden></div>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const esc = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const sections = [...document.querySelectorAll('main section')];
+$('toc').innerHTML = sections.map((s,i)=>`<a href="#${s.id}" data-section="${s.id}"><small>${String(i+1).padStart(2,'0')}</small><span>${esc(s.dataset.title)}</span></a>`).join('');
+$('nav-search').addEventListener('input',()=>{
+  const query=$('nav-search').value.trim().toLocaleLowerCase(); let count=0;
+  sections.forEach(s=>{const match=!query||(s.dataset.title+' '+s.dataset.keywords+' '+s.innerText).toLocaleLowerCase().includes(query);document.querySelector(`[data-section="${s.id}"]`).hidden=!match;if(match)count++;});
+  $('search-status').textContent=query?`找到 ${count} 个相关章节；点击目录跳转`:'';
+});
+$('menu-toggle').addEventListener('click',()=>{const open=$('sidebar').classList.toggle('open');$('menu-toggle').setAttribute('aria-expanded',String(open));});
+$('toc').addEventListener('click',e=>{if(e.target.closest('a')){$('sidebar').classList.remove('open');$('menu-toggle').setAttribute('aria-expanded','false');}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('sidebar').classList.remove('open');$('menu-toggle').setAttribute('aria-expanded','false');}});
+function updateReading(){const y=window.scrollY;const total=document.documentElement.scrollHeight-window.innerHeight;$('reading-progress').style.width=(total>0?Math.min(100,y/total*100):0)+'%';let current=sections[0];for(const s of sections){if(s.getBoundingClientRect().top<150)current=s;}document.querySelectorAll('#toc a').forEach(a=>{const active=a.dataset.section===current.id;a.classList.toggle('active',active);if(active)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');});}
+window.addEventListener('scroll',updateReading,{passive:true});window.addEventListener('resize',updateReading);updateReading();
+$('theme-toggle').addEventListener('click',()=>{const dark=document.body.classList.toggle('dark');$('theme-toggle').setAttribute('aria-pressed',String(dark));$('theme-toggle').textContent=dark?'浅色阅读':'深色阅读';renderChart(chartMode);});
+$('print-button').addEventListener('click',()=>window.print());
+let toastTimer;function toast(msg){$('toast').textContent=msg;$('toast').hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').hidden=true,2200);}
+document.querySelectorAll('.code-wrap').forEach(wrap=>{const btn=document.createElement('button');btn.className='copy';btn.textContent='复制';btn.type='button';btn.addEventListener('click',async()=>{const text=wrap.querySelector('code').textContent;try{if(!navigator.clipboard)throw new Error('clipboard unavailable');await navigator.clipboard.writeText(text);toast('已复制代码');}catch{const selection=window.getSelection();const range=document.createRange();range.selectNodeContents(wrap.querySelector('code'));selection.removeAllRanges();selection.addRange(range);toast('已选中代码，请按 Ctrl+C / Command+C');}});wrap.append(btn);});
+const componentInfo={
+ api:['API：系统入口','用 Chi 提供 REST 接口，验证 JWT、资源字段、Cron 与限流；事务背压通过后持久化 Job，提供查询、暂停、恢复、取消与死信运维。Redis 缓存只包装部分读取。','提交成功只代表接纳，不代表执行完成。','../cmd/api/main.go'],
+ scheduler:['Scheduler：从何时到何处','竞选 PostgreSQL advisory lock；Leader 按 keyset 页扫描可推广定义，生成 run；回收过期归属并分配 ready 候选。资格检查与策略评分决定计划，AssignRun 事务决定实际预留。','默认 PriorityAware；领导权不能替代数据库事务和 fencing。','../internal/scheduler/policy.go'],
+ worker:['Worker：有界执行与所有权维护','注册资源并发送心跳；仅在有空槽时领取分配给自己的未过期任务；启动 handler、超时 context 和持续续租；成功写结果，失败延期重试或死信。SIGTERM 进入 draining。','默认 4 个执行槽位；heartbeat 与单项 lease 的语义不同。','../internal/worker/pool.go'],
+ postgres:['PostgreSQL：唯一权威状态','保存定义、运行、依赖、Worker 能力、assignment、租约、取消和幂等结果。资源预留来自活跃状态行，通过锁与事务保护；失去合法租约的旧 attempt 不能写回。','主库负责写入和所有权；只读副本不能授予执行权限。','../internal/store/postgres.go'],
+ redis:['Redis：读缓存与共享令牌桶','缓存 API 的 GetJob 和稳定终态 GetRun，使用 singleflight 合并缓存未命中；配置 Redis 后，每 IP 请求令牌桶跨 API 副本共享。','缓存未命中可读数据库，但 Redis 限流故障会使业务请求返回 503。','../internal/cache/cache.go'],
+ artifact:['Artifacts：用 URI 连接较大输入输出','Local 后端适合本机可见对象；S3 / MinIO 提供跨 Worker 共享访问。示例 handler 读 input_uri、写完整输出，在 PostgreSQL 中只保留小型结果元数据。','默认每对象 16 MiB；对象写入仍需考虑跨重试的业务幂等。','../internal/artifact/artifact.go'],
+ telemetry:['Observability：跨请求、异步阶段与进程','Prometheus 获取过程事件和数据库快照；Grafana 展示队列、资源预留与失败；持久化 W3C context 让 OTel / Jaeger 连接 API、Scheduler 和 Worker。','全局 gauge 的副本用 max；硬件使用率不能由资源预留指标替代。','OBSERVABILITY.md']
+};
+function showComponent(key){const info=componentInfo[key];$('component-detail').innerHTML=`<h3>${info[0]}</h3><p>${info[1]}</p><p class="caption">${info[2]} <a href="${info[3]}">查看源码 / 说明 ↗</a></p>`;document.querySelectorAll('[data-component]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.component===key)));}
+document.querySelectorAll('[data-component]').forEach(b=>b.addEventListener('click',()=>showComponent(b.dataset.component)));showComponent('api');
+// Step tuples: status, attempt, title, explanation, illustrative event.
+const begin=[
+ ['job',0,'API 接纳 Job','验证与配额检查通过，写入任务定义。此刻还没有 JobRun，客户端拿到 Job ID。','POST /v1/jobs → 201 Created'],
+ ['queued',0,'Leader 生成运行','到期、依赖满足、没有活跃 run；创建稳定 execution_key。','PromoteOnce → CreateRun'],
+ ['scheduled',0,'运行进入 ready 候选','scheduled_at 已到，允许参加本轮放置。未来退避不会提前参加。','ScheduleDueRuns'],
+ ['assigned',0,'事务分配与预留','资源匹配后，AssignRun 锁住 Worker 和 run 并复核容量，写入指定 Worker 与 30 秒分配有效期。','assigned_worker_id=worker-A'],
+ ['leased',1,'指定 Worker 领取','Worker A 有空执行槽位，原子领取自己的 assignment，attempt 递增并建立执行租约。','worker-A / attempt=1 / live lease'],
+ ['running',1,'Handler 执行并续租','启动带超时的 context；后台续租维护本次所有权，心跳单独维护 Worker 在线状态。','handler(ctx, job, run) + lease renewal']
+];
+const cloneBegin=()=>begin.map(s=>[...s]);
+const scenarios={
+ success:[...cloneBegin(),['succeeded',1,'结果通过所有权检查后提交','数据库确认 Worker、attempt、状态与租约有效，存入 result 并释放预留。','CompleteRun → committed']],
+ retry:[...cloneBegin(),['queued',1,'第一次尝试失败，延期重试','仍有预算，保存错误并安排带 jitter 的未来 scheduled_at；等待期间释放资源。execution_key 不变。','attempt 1 failed → retry delay ≈ 1–1.2s'],['scheduled',1,'退避结束，重新候选','到达下次计划时间，可重新选择有资源的 Worker。','ScheduleDueRuns'],['assigned',1,'重新预留','这次可以指定另一台兼容 Worker；assignment 同样受事务保护。','assigned_worker_id=worker-B'],['running',2,'第二次领取并执行','经过 leased 后开始 attempt 2；本页将领取和启动合并为一步。业务去重仍使用原 execution_key。','worker-B / attempt=2 / same execution_key'],['succeeded',2,'第二次尝试成功','只有当前 attempt 的合法持有者能够持久化最终结果。','attempt 2 result committed']],
+ crash:[...cloneBegin(),['running',1,'Worker A 突然崩溃','进程已停止，但数据库中的租约在到期前仍有效，不能立即让另一个 Worker 合法接管。','heartbeat stopped / renewal stopped'],['queued',1,'租约到期后回收','清理者事务回收实际过期的运行，释放旧预留。副作用可能已经发生，因此恢复仍可能重复执行。','ReclaimExpiredLeases → queued'],['assigned',1,'重新就绪并分配给 B','经过 scheduled，资源复核后将任务指定给 Worker B。','worker-B assignment committed'],['running',2,'B 以新 attempt 恢复','相同 execution_key、新 attempt、新租约。即使旧执行者迟到，也不能用旧身份覆盖结果。','attempt=2 / stale attempt 1 fenced'],['succeeded',2,'恢复完成','持久成功只接受当前租约。目的端需要原子幂等来防止重复外部效果。','attempt 2 succeeded']],
+ dead:[...cloneBegin(),['queued',1,'尝试 1 失败','这个演示把 max_attempts 设为 2，首试后安排退避。','retry scheduled'],['running',2,'尝试 2 仍失败','经过就绪、分配与领取后，新的 attempt 也失败，已无剩余预算。','attempt=2 / max_attempts=2'],['failed',2,'耗尽本轮尝试预算','记录失败状态；接下来持久化 dead-letter 信息。','FailRun(requeue=false)'],['dead',2,'进入死信队列','保留错误原因、payload 与关联 run，等待人工排查。','dead_letters row created'],['queued',0,'操作员手动重试','修复问题后调用死信 retry，重置 attempt 并删除死信记录；execution_key 仍不变，需通过背压检查。','POST /v1/dead-letters/{id}/retry'],['running',1,'同一运行重新执行','新一轮尝试计数从 1 开始，但不新建业务去重身份。','same run / same execution_key / attempt=1'],['succeeded',1,'手动恢复后完成','下游幂等逻辑仍能识别之前可能已完成的副作用。','fenced success committed']],
+ cancel:[...cloneBegin(),['running',1,'API 持久取消意图','Job 不再产生新工作；正在执行的 run 保存 cancel_requested_at，等待 Worker 感知。','POST /v1/jobs/{id}/cancel'],['running',1,'续租检查发现取消','取消 handler 的 context。合作 handler 应尽快停止阻塞 I/O 与后续外部动作。','cancel_requested_at observed → cancel(ctx)'],['canceled',1,'取消落地','run 达到 canceled 终态并释放资源。忽略 context 的外部行为仍不能被数据库强行撤回。','canceled acknowledged']],
+ shutdown:[...cloneBegin(),['running',1,'收到 SIGTERM','停止新领取并标记 draining；现有任务在 grace 内保持心跳与续租。','worker status=draining / no new claims'],['running',1,'任务超过排空宽限期','停止续租并取消 context，停止池不接受旧 handler 的迟到完成。进程退出不意味着租约立刻过期。','grace deadline → cancel / stop renewal'],['queued',1,'过期后由其他进程恢复','到数据库租约截止后清理者回收，重新放置；恢复时继续原 execution_key。','lease expires → requeue'],['running',2,'新 Worker 接管','新的租约与 attempt 允许执行；若旧 handler 忽略 context，外部效果仍可能短暂重叠。','worker-B / attempt=2'],['succeeded',2,'新尝试完成','当前所有权通过检查后结果持久化。','attempt 2 committed']]
+};
+let step=0;
+function renderScenario(){const list=scenarios[$('scenario').value];step=Math.max(0,Math.min(step,list.length-1));const s=list[step];const states=['queued','scheduled','assigned','leased','running','succeeded','failed','dead','canceled'];$('state-track').innerHTML=states.map(state=>`<span class="state${state===s[0]?' current':''}"${state===s[0]?' aria-current="step"':''}>${state}</span>`).join('');$('step-body').innerHTML=`<div class="step-index">STEP ${String(step+1).padStart(2,'0')} / ${list.length} · ${s[0]==='job'?'RUN 尚未创建':esc(s[0])} · attempt ${s[1]}</div><h3>${esc(s[2])}</h3><p>${esc(s[3])}</p><div class="step-log">${esc(s[4])}</div>`;$('step-count').textContent=`${step+1} / ${list.length}`;$('step-prev').disabled=step===0;$('step-next').disabled=step===list.length-1;}
+$('scenario').addEventListener('change',()=>{step=0;renderScenario();});$('step-prev').addEventListener('click',()=>{step--;renderScenario();});$('step-next').addEventListener('click',()=>{step++;renderScenario();});$('step-reset').addEventListener('click',()=>{step=0;renderScenario();});renderScenario();
+// Static inventory: homogeneous GPUs per worker. All workers are alive and fresh.
+const workers=[
+ {id:'a-large-gpu',cpu:8000,ram:32768,gpu:1,vram:49152,type:'sim-gpu',freeCpu:8000,freeRam:32768,freeGpu:1,freeVram:49152},
+ {id:'b-cpu',cpu:4000,ram:8192,gpu:0,vram:0,type:'',freeCpu:4000,freeRam:8192,freeGpu:0,freeVram:0},
+ {id:'c-small-gpu',cpu:4000,ram:8192,gpu:1,vram:8192,type:'sim-gpu',freeCpu:3000,freeRam:6144,freeGpu:1,freeVram:8192}
+];
+function getRequest(){return{cpu:Number($('req-cpu').value),ram:Number($('req-ram').value),gpu:Number($('req-gpu').value),vram:Number($('req-vram').value),type:$('req-type').value,priority:Number($('req-priority').value),age:Number($('req-age').value)};}
+function eligibility(j,w){const reasons=[];if(j.cpu>w.freeCpu)reasons.push('CPU 不足');if(j.ram>w.freeRam)reasons.push('RAM 不足');if(j.gpu>w.freeGpu)reasons.push('GPU 数量不足');if(j.gpu>0){if(j.vram>w.vram)reasons.push('单卡显存不足');if(j.gpu*j.vram>w.freeVram)reasons.push('总显存不足');if(j.type&&j.type.toLowerCase()!==w.type.toLowerCase())reasons.push('加速器不匹配');}return reasons;}
+function scoreWorker(j,w,policy){const dims=[];const add=(req,available,capacity)=>{if(req>0&&capacity>0)dims.push(policy==='least-loaded'?1-available/capacity:(available-req)/capacity);};if(policy==='priority-aware')return j.priority*3600+j.age-(j.gpu>0&&j.vram>0&&w.vram>0?(w.vram-j.vram)/w.vram:0);if(policy==='first-fit')return 0;add(j.cpu,w.freeCpu,w.cpu);add(j.ram,w.freeRam,w.ram);if(policy==='least-loaded'&&j.gpu>0){add(j.gpu,w.freeGpu,w.gpu);if(w.gpu*w.vram>0)dims.push(1-w.freeVram/(w.gpu*w.vram));}else{add(j.gpu,w.freeGpu,w.gpu);add(j.gpu*j.vram,w.freeVram,w.gpu*w.vram);}return dims.length?dims.reduce((a,b)=>a+Math.max(0,Math.min(1,b)),0)/dims.length:0;}
+function renderPlacement(){const j=getRequest();const policy=$('req-policy').value;const invalid=[...document.querySelectorAll('.fields input')].some(i=>i.value===''||!i.checkValidity())||(j.gpu===0&&(j.vram>0||j.type));if(invalid){$('placement-rows').innerHTML='';$('placement-result').textContent='请输入范围内的整数；GPU 数量为 0 时，每卡显存需为 0 且加速器类型需为不限。';return;}const candidates=workers.map(w=>({w,reasons:eligibility(j,w),score:scoreWorker(j,w,policy)}));const valid=candidates.filter(c=>!c.reasons.length).sort((a,b)=>(policy==='priority-aware'?b.score-a.score:a.score-b.score)||a.w.id.localeCompare(b.w.id));const winner=valid[0];$('placement-rows').innerHTML=candidates.map(c=>`<tr><td>${esc(c.w.id)}${winner&&winner.w.id===c.w.id?' <span class="tag">选中</span>':''}</td><td>${c.w.freeCpu} / ${c.w.cpu}</td><td>${c.w.freeRam} / ${c.w.ram}</td><td>${c.w.freeGpu} / ${c.w.gpu} 张，单卡 ${c.w.vram} MB</td><td>${c.reasons.length?esc(c.reasons.join('；')):'合格 · '+(policy==='first-fit'?'按 ID 顺序':c.score.toFixed(4))}</td></tr>`).join('');$('placement-result').innerHTML=winner?`<strong>选择 ${esc(winner.w.id)}</strong><br><span class="small">${policy==='priority-aware'?'分数越大越优先。相同 Job 的优先级和等待时间不改变 Worker 间的相对次序。':policy==='first-fit'?'按固定 ID 顺序选择第一个合格 Worker。':'分数越小越好，按任务请求维度的归一化平均值比较。'} 最终仍需真实数据库事务复核。</span>`:'<strong>暂无可行 Worker</strong><br>请求留在 scheduled，等待兼容资源或新 Worker；不会强行超额分配。';}
+document.querySelectorAll('.fields input,.fields select').forEach(i=>i.addEventListener('input',renderPlacement));renderPlacement();
+const benchmark={workers:[1,2,4,8,16],throughput:[25,42.7,65.2,88.6,97.2],wait:[10.492,5.506,3.028,2.064,2.122]};let chartMode='throughput';
+function renderChart(mode){chartMode=mode;const values=benchmark[mode];const wait=mode==='wait';const max=wait?12:120;const style=getComputedStyle(document.body);const color=style.getPropertyValue('--brand').trim();const ink=style.getPropertyValue('--muted').trim();const line=style.getPropertyValue('--line').trim();const left=64,right=748,top=38,bottom=255;let s=`<title id="chart-title">${wait?'P95 ready 等待（秒）':'整批执行吞吐（任务/秒）'}</title><desc id="chart-description">CPU Worker 1、2、4、8、16；数值分别为 ${values.join('、')}。这是本地模拟负载中位结果，完整数据见下表。</desc>`;for(let i=0;i<=4;i++){const v=max*i/4;const y=bottom-(bottom-top)*i/4;s+=`<line x1="${left}" y1="${y}" x2="${right}" y2="${y}" stroke="${line}"/><text x="${left-12}" y="${y+4}" text-anchor="end" fill="${ink}" font-size="12">${v}</text>`;}const points=values.map((v,i)=>[left+(right-left)*i/4,bottom-v/max*(bottom-top)]);s+=`<polyline points="${points.map(p=>p.join(',')).join(' ')}" fill="none" stroke="${color}" stroke-width="3"/>`;points.forEach(([x,y],i)=>{s+=`<circle cx="${x}" cy="${y}" r="5" fill="${color}"/><text x="${x}" y="${y-13}" text-anchor="middle" fill="${color}" font-size="14" font-weight="600">${values[i]}</text><text x="${x}" y="${bottom+25}" text-anchor="middle" fill="${ink}" font-size="12">${benchmark.workers[i]} workers</text>`;});s+=`<text x="${left}" y="18" fill="${ink}" font-size="12">${wait?'P95 ready wait / seconds':'execution jobs / second'}</text>`;$('benchmark-chart').innerHTML=s;$('chart-throughput').setAttribute('aria-pressed',String(!wait));$('chart-wait').setAttribute('aria-pressed',String(wait));$('chart-note').textContent=wait?'P95 ready 等待按 scheduled_at 到 started_at 的时间差计算；16 Worker 的中位值未优于 8 Worker。':'执行吞吐按整批任务从第一次提交到全部完成的墙钟时间计算，不是稳态完成速率。';}
+$('chart-throughput').addEventListener('click',()=>renderChart('throughput'));$('chart-wait').addEventListener('click',()=>renderChart('wait'));renderChart('throughput');
+</script>
+</body>
+</html>
