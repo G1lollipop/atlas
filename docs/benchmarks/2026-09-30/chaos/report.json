@@ -31,7 +31,7 @@
     "migrations_dir": "migrations",
     "policies": "first-fit,best-fit",
     "poll_interval": "100ms",
-    "postgres_pid_file": "/home/herbert/.cache/atlas-verification/pg/data/postmaster.pid",
+    "postgres_pid_file": "/home/user/.cache/atlas-verification/pg/data/postmaster.pid",
     "postgres_proc_clock_ticks_per_second": 100,
     "postgres_proc_cpu_sampling_method": "per-process utime/stime deltas over postmaster descendants; a child exiting between samples may be undercounted",
     "redis_addr_configured": true,
@@ -51,7 +51,7 @@
     "goarch": "amd64",
     "gomaxprocs": 6,
     "goos": "linux",
-    "hostname": "TUF-Air-Herbert",
+    "hostname": "benchmark-host",
     "logical_cpu_count": 6
   },
   "migrations_applied": [

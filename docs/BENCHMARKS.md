@@ -14,6 +14,8 @@ Redis 8.0.5. This is shared local hardware, not an isolated benchmark machine.
 Executable SHA-256 hashes, configuration, seeds, timestamps, and job records
 are retained in each report. Runtime code came from the worker/scheduler
 features at `189e503`; the controlled experiment harness is `cced2c4`.
+The host name and local paths in the published reports were replaced with neutral
+placeholders afterwards; no measurement was changed.
 
 Each batch contains 300 jobs. Three repetitions use seeds 608, 609, and 610.
 Handlers wait for a simulated 50 ms service time; they do not consume measured

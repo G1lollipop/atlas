@@ -1,12 +1,12 @@
 {
   "aggregates": {
     "cpu_offered_load": {
-      "{\"offered_submission_rate_jobs_per_second\":0,\"policy\":\"best-fit\",\"run_id\":\"20260930T135145Z-db62ea68\",\"source_report\":\"D:\\\\Workspace\\\\Atlas\\\\docs\\\\benchmarks\\\\2026-09-30\\\\scaling\\\\report.json.gz\",\"worker_count\":16}": {
+      "{\"offered_submission_rate_jobs_per_second\":0,\"policy\":\"best-fit\",\"run_id\":\"20260930T135145Z-db62ea68\",\"source_report\":\"docs/benchmarks/2026-09-30/scaling/report.json.gz\",\"worker_count\":16}": {
         "axes": {
           "offered_submission_rate_jobs_per_second": 0,
           "policy": "best-fit",
           "run_id": "20260930T135145Z-db62ea68",
-          "source_report": "D:\\Workspace\\Atlas\\docs\\benchmarks\\2026-09-30\\scaling\\report.json.gz",
+          "source_report": "docs/benchmarks/2026-09-30/scaling/report.json.gz",
           "worker_count": 16
         },
         "metrics": {
@@ -36,12 +36,12 @@
           }
         }
       },
-      "{\"offered_submission_rate_jobs_per_second\":0,\"policy\":\"best-fit\",\"run_id\":\"20260930T135145Z-db62ea68\",\"source_report\":\"D:\\\\Workspace\\\\Atlas\\\\docs\\\\benchmarks\\\\2026-09-30\\\\scaling\\\\report.json.gz\",\"worker_count\":1}": {
+      "{\"offered_submission_rate_jobs_per_second\":0,\"policy\":\"best-fit\",\"run_id\":\"20260930T135145Z-db62ea68\",\"source_report\":\"docs/benchmarks/2026-09-30/scaling/report.json.gz\",\"worker_count\":1}": {
         "axes": {
           "offered_submission_rate_jobs_per_second": 0,
           "policy": "best-fit",
           "run_id": "20260930T135145Z-db62ea68",
-          "source_report": "D:\\Workspace\\Atlas\\docs\\benchmarks\\2026-09-30\\scaling\\report.json.gz",
+          "source_report": "docs/benchmarks/2026-09-30/scaling/report.json.gz",
           "worker_count": 1
         },
         "metrics": {
@@ -71,12 +71,12 @@
           }
         }
       },
-      "{\"offered_submission_rate_jobs_per_second\":0,\"policy\":\"best-fit\",\"run_id\":\"20260930T135145Z-db62ea68\",\"source_report\":\"D:\\\\Workspace\\\\Atlas\\\\docs\\\\benchmarks\\\\2026-09-30\\\\scaling\\\\report.json.gz\",\"worker_count\":2}": {
+      "{\"offered_submission_rate_jobs_per_second\":0,\"policy\":\"best-fit\",\"run_id\":\"20260930T135145Z-db62ea68\",\"source_report\":\"docs/benchmarks/2026-09-30/scaling/report.json.gz\",\"worker_count\":2}": {
         "axes": {
           "offered_submission_rate_jobs_per_second": 0,
           "policy": "best-fit",
           "run_id": "20260930T135145Z-db62ea68",
-          "source_report": "D:\\Workspace\\Atlas\\docs\\benchmarks\\2026-09-30\\scaling\\report.json.gz",
+          "source_report": "docs/benchmarks/2026-09-30/scaling/report.json.gz",
           "worker_count": 2
         },
         "metrics": {
@@ -106,12 +106,12 @@
           }
         }
       },
-      "{\"offered_submission_rate_jobs_per_second\":0,\"policy\":\"best-fit\",\"run_id\":\"20260930T135145Z-db62ea68\",\"source_report\":\"D:\\\\Workspace\\\\Atlas\\\\docs\\\\benchmarks\\\\2026-09-30\\\\scaling\\\\report.json.gz\",\"worker_count\":4}": {
+      "{\"offered_submission_rate_jobs_per_second\":0,\"policy\":\"best-fit\",\"run_id\":\"20260930T135145Z-db62ea68\",\"source_report\":\"docs/benchmarks/2026-09-30/scaling/report.json.gz\",\"worker_count\":4}": {
         "axes": {
           "offered_submission_rate_jobs_per_second": 0,
           "policy": "best-fit",
           "run_id": "20260930T135145Z-db62ea68",
-          "source_report": "D:\\Workspace\\Atlas\\docs\\benchmarks\\2026-09-30\\scaling\\report.json.gz",
+          "source_report": "docs/benchmarks/2026-09-30/scaling/report.json.gz",
           "worker_count": 4
         },
         "metrics": {
@@ -141,12 +141,12 @@
           }
         }
       },
-      "{\"offered_submission_rate_jobs_per_second\":0,\"policy\":\"best-fit\",\"run_id\":\"20260930T135145Z-db62ea68\",\"source_report\":\"D:\\\\Workspace\\\\Atlas\\\\docs\\\\benchmarks\\\\2026-09-30\\\\scaling\\\\report.json.gz\",\"worker_count\":8}": {
+      "{\"offered_submission_rate_jobs_per_second\":0,\"policy\":\"best-fit\",\"run_id\":\"20260930T135145Z-db62ea68\",\"source_report\":\"docs/benchmarks/2026-09-30/scaling/report.json.gz\",\"worker_count\":8}": {
         "axes": {
           "offered_submission_rate_jobs_per_second": 0,
           "policy": "best-fit",
           "run_id": "20260930T135145Z-db62ea68",
-          "source_report": "D:\\Workspace\\Atlas\\docs\\benchmarks\\2026-09-30\\scaling\\report.json.gz",
+          "source_report": "docs/benchmarks/2026-09-30/scaling/report.json.gz",
           "worker_count": 8
         },
         "metrics": {
@@ -176,12 +176,12 @@
           }
         }
       },
-      "{\"offered_submission_rate_jobs_per_second\":150,\"policy\":\"best-fit\",\"run_id\":\"20260930T135354Z-30c07a06\",\"source_report\":\"D:\\\\Workspace\\\\Atlas\\\\docs\\\\benchmarks\\\\2026-09-30\\\\load\\\\report.json.gz\",\"worker_count\":8}": {
+      "{\"offered_submission_rate_jobs_per_second\":150,\"policy\":\"best-fit\",\"run_id\":\"20260930T135354Z-30c07a06\",\"source_report\":\"docs/benchmarks/2026-09-30/load/report.json.gz\",\"worker_count\":8}": {
         "axes": {
           "offered_submission_rate_jobs_per_second": 150,
           "policy": "best-fit",
           "run_id": "20260930T135354Z-30c07a06",
-          "source_report": "D:\\Workspace\\Atlas\\docs\\benchmarks\\2026-09-30\\load\\report.json.gz",
+          "source_report": "docs/benchmarks/2026-09-30/load/report.json.gz",
           "worker_count": 8
         },
         "metrics": {
@@ -211,12 +211,12 @@
           }
         }
       },
-      "{\"offered_submission_rate_jobs_per_second\":50,\"policy\":\"best-fit\",\"run_id\":\"20260930T135354Z-30c07a06\",\"source_report\":\"D:\\\\Workspace\\\\Atlas\\\\docs\\\\benchmarks\\\\2026-09-30\\\\load\\\\report.json.gz\",\"worker_count\":8}": {
+      "{\"offered_submission_rate_jobs_per_second\":50,\"policy\":\"best-fit\",\"run_id\":\"20260930T135354Z-30c07a06\",\"source_report\":\"docs/benchmarks/2026-09-30/load/report.json.gz\",\"worker_count\":8}": {
         "axes": {
           "offered_submission_rate_jobs_per_second": 50,
           "policy": "best-fit",
           "run_id": "20260930T135354Z-30c07a06",
-          "source_report": "D:\\Workspace\\Atlas\\docs\\benchmarks\\2026-09-30\\load\\report.json.gz",
+          "source_report": "docs/benchmarks/2026-09-30/load/report.json.gz",
           "worker_count": 8
         },
         "metrics": {
@@ -246,12 +246,12 @@
           }
         }
       },
-      "{\"offered_submission_rate_jobs_per_second\":500,\"policy\":\"best-fit\",\"run_id\":\"20260930T135354Z-30c07a06\",\"source_report\":\"D:\\\\Workspace\\\\Atlas\\\\docs\\\\benchmarks\\\\2026-09-30\\\\load\\\\report.json.gz\",\"worker_count\":8}": {
+      "{\"offered_submission_rate_jobs_per_second\":500,\"policy\":\"best-fit\",\"run_id\":\"20260930T135354Z-30c07a06\",\"source_report\":\"docs/benchmarks/2026-09-30/load/report.json.gz\",\"worker_count\":8}": {
         "axes": {
           "offered_submission_rate_jobs_per_second": 500,
           "policy": "best-fit",
           "run_id": "20260930T135354Z-30c07a06",
-          "source_report": "D:\\Workspace\\Atlas\\docs\\benchmarks\\2026-09-30\\load\\report.json.gz",
+          "source_report": "docs/benchmarks/2026-09-30/load/report.json.gz",
           "worker_count": 8
         },
         "metrics": {
@@ -283,12 +283,12 @@
       }
     },
     "cpu_worker_sweep": {
-      "{\"offered_submission_rate_jobs_per_second\":0,\"policy\":\"best-fit\",\"run_id\":\"20260930T135145Z-db62ea68\",\"source_report\":\"D:\\\\Workspace\\\\Atlas\\\\docs\\\\benchmarks\\\\2026-09-30\\\\scaling\\\\report.json.gz\",\"worker_count\":16}": {
+      "{\"offered_submission_rate_jobs_per_second\":0,\"policy\":\"best-fit\",\"run_id\":\"20260930T135145Z-db62ea68\",\"source_report\":\"docs/benchmarks/2026-09-30/scaling/report.json.gz\",\"worker_count\":16}": {
         "axes": {
           "offered_submission_rate_jobs_per_second": 0,
           "policy": "best-fit",
           "run_id": "20260930T135145Z-db62ea68",
-          "source_report": "D:\\Workspace\\Atlas\\docs\\benchmarks\\2026-09-30\\scaling\\report.json.gz",
+          "source_report": "docs/benchmarks/2026-09-30/scaling/report.json.gz",
           "worker_count": 16
         },
         "metrics": {
@@ -306,12 +306,12 @@
           }
         }
       },
-      "{\"offered_submission_rate_jobs_per_second\":0,\"policy\":\"best-fit\",\"run_id\":\"20260930T135145Z-db62ea68\",\"source_report\":\"D:\\\\Workspace\\\\Atlas\\\\docs\\\\benchmarks\\\\2026-09-30\\\\scaling\\\\report.json.gz\",\"worker_count\":1}": {
+      "{\"offered_submission_rate_jobs_per_second\":0,\"policy\":\"best-fit\",\"run_id\":\"20260930T135145Z-db62ea68\",\"source_report\":\"docs/benchmarks/2026-09-30/scaling/report.json.gz\",\"worker_count\":1}": {
         "axes": {
           "offered_submission_rate_jobs_per_second": 0,
           "policy": "best-fit",
           "run_id": "20260930T135145Z-db62ea68",
-          "source_report": "D:\\Workspace\\Atlas\\docs\\benchmarks\\2026-09-30\\scaling\\report.json.gz",
+          "source_report": "docs/benchmarks/2026-09-30/scaling/report.json.gz",
           "worker_count": 1
         },
         "metrics": {
@@ -329,12 +329,12 @@
           }
         }
       },
-      "{\"offered_submission_rate_jobs_per_second\":0,\"policy\":\"best-fit\",\"run_id\":\"20260930T135145Z-db62ea68\",\"source_report\":\"D:\\\\Workspace\\\\Atlas\\\\docs\\\\benchmarks\\\\2026-09-30\\\\scaling\\\\report.json.gz\",\"worker_count\":2}": {
+      "{\"offered_submission_rate_jobs_per_second\":0,\"policy\":\"best-fit\",\"run_id\":\"20260930T135145Z-db62ea68\",\"source_report\":\"docs/benchmarks/2026-09-30/scaling/report.json.gz\",\"worker_count\":2}": {
         "axes": {
           "offered_submission_rate_jobs_per_second": 0,
           "policy": "best-fit",
           "run_id": "20260930T135145Z-db62ea68",
-          "source_report": "D:\\Workspace\\Atlas\\docs\\benchmarks\\2026-09-30\\scaling\\report.json.gz",
+          "source_report": "docs/benchmarks/2026-09-30/scaling/report.json.gz",
           "worker_count": 2
         },
         "metrics": {
@@ -352,12 +352,12 @@
           }
         }
       },
-      "{\"offered_submission_rate_jobs_per_second\":0,\"policy\":\"best-fit\",\"run_id\":\"20260930T135145Z-db62ea68\",\"source_report\":\"D:\\\\Workspace\\\\Atlas\\\\docs\\\\benchmarks\\\\2026-09-30\\\\scaling\\\\report.json.gz\",\"worker_count\":4}": {
+      "{\"offered_submission_rate_jobs_per_second\":0,\"policy\":\"best-fit\",\"run_id\":\"20260930T135145Z-db62ea68\",\"source_report\":\"docs/benchmarks/2026-09-30/scaling/report.json.gz\",\"worker_count\":4}": {
         "axes": {
           "offered_submission_rate_jobs_per_second": 0,
           "policy": "best-fit",
           "run_id": "20260930T135145Z-db62ea68",
-          "source_report": "D:\\Workspace\\Atlas\\docs\\benchmarks\\2026-09-30\\scaling\\report.json.gz",
+          "source_report": "docs/benchmarks/2026-09-30/scaling/report.json.gz",
           "worker_count": 4
         },
         "metrics": {
@@ -375,12 +375,12 @@
           }
         }
       },
-      "{\"offered_submission_rate_jobs_per_second\":0,\"policy\":\"best-fit\",\"run_id\":\"20260930T135145Z-db62ea68\",\"source_report\":\"D:\\\\Workspace\\\\Atlas\\\\docs\\\\benchmarks\\\\2026-09-30\\\\scaling\\\\report.json.gz\",\"worker_count\":8}": {
+      "{\"offered_submission_rate_jobs_per_second\":0,\"policy\":\"best-fit\",\"run_id\":\"20260930T135145Z-db62ea68\",\"source_report\":\"docs/benchmarks/2026-09-30/scaling/report.json.gz\",\"worker_count\":8}": {
         "axes": {
           "offered_submission_rate_jobs_per_second": 0,
           "policy": "best-fit",
           "run_id": "20260930T135145Z-db62ea68",
-          "source_report": "D:\\Workspace\\Atlas\\docs\\benchmarks\\2026-09-30\\scaling\\report.json.gz",
+          "source_report": "docs/benchmarks/2026-09-30/scaling/report.json.gz",
           "worker_count": 8
         },
         "metrics": {
@@ -398,12 +398,12 @@
           }
         }
       },
-      "{\"offered_submission_rate_jobs_per_second\":150,\"policy\":\"best-fit\",\"run_id\":\"20260930T135354Z-30c07a06\",\"source_report\":\"D:\\\\Workspace\\\\Atlas\\\\docs\\\\benchmarks\\\\2026-09-30\\\\load\\\\report.json.gz\",\"worker_count\":8}": {
+      "{\"offered_submission_rate_jobs_per_second\":150,\"policy\":\"best-fit\",\"run_id\":\"20260930T135354Z-30c07a06\",\"source_report\":\"docs/benchmarks/2026-09-30/load/report.json.gz\",\"worker_count\":8}": {
         "axes": {
           "offered_submission_rate_jobs_per_second": 150,
           "policy": "best-fit",
           "run_id": "20260930T135354Z-30c07a06",
-          "source_report": "D:\\Workspace\\Atlas\\docs\\benchmarks\\2026-09-30\\load\\report.json.gz",
+          "source_report": "docs/benchmarks/2026-09-30/load/report.json.gz",
           "worker_count": 8
         },
         "metrics": {
@@ -421,12 +421,12 @@
           }
         }
       },
-      "{\"offered_submission_rate_jobs_per_second\":50,\"policy\":\"best-fit\",\"run_id\":\"20260930T135354Z-30c07a06\",\"source_report\":\"D:\\\\Workspace\\\\Atlas\\\\docs\\\\benchmarks\\\\2026-09-30\\\\load\\\\report.json.gz\",\"worker_count\":8}": {
+      "{\"offered_submission_rate_jobs_per_second\":50,\"policy\":\"best-fit\",\"run_id\":\"20260930T135354Z-30c07a06\",\"source_report\":\"docs/benchmarks/2026-09-30/load/report.json.gz\",\"worker_count\":8}": {
         "axes": {
           "offered_submission_rate_jobs_per_second": 50,
           "policy": "best-fit",
           "run_id": "20260930T135354Z-30c07a06",
-          "source_report": "D:\\Workspace\\Atlas\\docs\\benchmarks\\2026-09-30\\load\\report.json.gz",
+          "source_report": "docs/benchmarks/2026-09-30/load/report.json.gz",
           "worker_count": 8
         },
         "metrics": {
@@ -444,12 +444,12 @@
           }
         }
       },
-      "{\"offered_submission_rate_jobs_per_second\":500,\"policy\":\"best-fit\",\"run_id\":\"20260930T135354Z-30c07a06\",\"source_report\":\"D:\\\\Workspace\\\\Atlas\\\\docs\\\\benchmarks\\\\2026-09-30\\\\load\\\\report.json.gz\",\"worker_count\":8}": {
+      "{\"offered_submission_rate_jobs_per_second\":500,\"policy\":\"best-fit\",\"run_id\":\"20260930T135354Z-30c07a06\",\"source_report\":\"docs/benchmarks/2026-09-30/load/report.json.gz\",\"worker_count\":8}": {
         "axes": {
           "offered_submission_rate_jobs_per_second": 500,
           "policy": "best-fit",
           "run_id": "20260930T135354Z-30c07a06",
-          "source_report": "D:\\Workspace\\Atlas\\docs\\benchmarks\\2026-09-30\\load\\report.json.gz",
+          "source_report": "docs/benchmarks/2026-09-30/load/report.json.gz",
           "worker_count": 8
         },
         "metrics": {
@@ -469,12 +469,12 @@
       }
     },
     "mixed_policy": {
-      "{\"offered_submission_rate_jobs_per_second\":0,\"policy\":\"best-fit\",\"run_id\":\"20260930T135319Z-e4870632\",\"source_report\":\"D:\\\\Workspace\\\\Atlas\\\\docs\\\\benchmarks\\\\2026-09-30\\\\mixed\\\\report.json.gz\",\"worker_count\":8}": {
+      "{\"offered_submission_rate_jobs_per_second\":0,\"policy\":\"best-fit\",\"run_id\":\"20260930T135319Z-e4870632\",\"source_report\":\"docs/benchmarks/2026-09-30/mixed/report.json.gz\",\"worker_count\":8}": {
         "axes": {
           "offered_submission_rate_jobs_per_second": 0,
           "policy": "best-fit",
           "run_id": "20260930T135319Z-e4870632",
-          "source_report": "D:\\Workspace\\Atlas\\docs\\benchmarks\\2026-09-30\\mixed\\report.json.gz",
+          "source_report": "docs/benchmarks/2026-09-30/mixed/report.json.gz",
           "worker_count": 8
         },
         "metrics": {
@@ -540,12 +540,12 @@
           }
         }
       },
-      "{\"offered_submission_rate_jobs_per_second\":0,\"policy\":\"first-fit\",\"run_id\":\"20260930T135319Z-e4870632\",\"source_report\":\"D:\\\\Workspace\\\\Atlas\\\\docs\\\\benchmarks\\\\2026-09-30\\\\mixed\\\\report.json.gz\",\"worker_count\":8}": {
+      "{\"offered_submission_rate_jobs_per_second\":0,\"policy\":\"first-fit\",\"run_id\":\"20260930T135319Z-e4870632\",\"source_report\":\"docs/benchmarks/2026-09-30/mixed/report.json.gz\",\"worker_count\":8}": {
         "axes": {
           "offered_submission_rate_jobs_per_second": 0,
           "policy": "first-fit",
           "run_id": "20260930T135319Z-e4870632",
-          "source_report": "D:\\Workspace\\Atlas\\docs\\benchmarks\\2026-09-30\\mixed\\report.json.gz",
+          "source_report": "docs/benchmarks/2026-09-30/mixed/report.json.gz",
           "worker_count": 8
         },
         "metrics": {
@@ -643,8 +643,8 @@
       "report_errors": [],
       "run_id": "20260930T135145Z-db62ea68",
       "source_bytes": 687997,
-      "source_report": "D:\\Workspace\\Atlas\\docs\\benchmarks\\2026-09-30\\scaling\\report.json.gz",
-      "source_sha256": "26000cb925ece148307b6ea2e5262bd155e0aa60e91900e3314096e23654775f",
+      "source_report": "docs/benchmarks/2026-09-30/scaling/report.json.gz",
+      "source_sha256": "278d602a292808a4de2d302fff0123c35dd4b486687373892e4dde2a2d73f358",
       "trial_count": 15
     },
     {
@@ -659,8 +659,8 @@
       "report_errors": [],
       "run_id": "20260930T135319Z-e4870632",
       "source_bytes": 281543,
-      "source_report": "D:\\Workspace\\Atlas\\docs\\benchmarks\\2026-09-30\\mixed\\report.json.gz",
-      "source_sha256": "54ddfec68542efaeafd1d1e54b4e71b2a8ae91248c2da1773f41fef6256a7f52",
+      "source_report": "docs/benchmarks/2026-09-30/mixed/report.json.gz",
+      "source_sha256": "4f10e677b8ffbfe673156bbf6b34141016d3409983e4e01460583edd94f3ca8a",
       "trial_count": 6
     },
     {
@@ -674,8 +674,8 @@
       "report_errors": [],
       "run_id": "20260930T135354Z-30c07a06",
       "source_bytes": 410286,
-      "source_report": "D:\\Workspace\\Atlas\\docs\\benchmarks\\2026-09-30\\load\\report.json.gz",
-      "source_sha256": "4c687c4fe2aacf71e871878a9a8ed0d0aced352a8b4f6a0799ca2861aa0a005c",
+      "source_report": "docs/benchmarks/2026-09-30/load/report.json.gz",
+      "source_sha256": "7f21924975dd518099934e1551629f6f38bda443c68d233a0269af8a1b874170",
       "trial_count": 9
     }
   ],
@@ -689,7 +689,7 @@
       "jobs_succeeded": 300,
       "run_id": "20260930T135145Z-db62ea68",
       "scenario_id": "bench-cpu-w1-best-fit-ropen-t1",
-      "source_report": "D:\\Workspace\\Atlas\\docs\\benchmarks\\2026-09-30\\scaling\\report.json.gz",
+      "source_report": "docs/benchmarks/2026-09-30/scaling/report.json.gz",
       "trial": 1,
       "unfinished_at_deadline": 0
     },
@@ -702,7 +702,7 @@
       "jobs_succeeded": 300,
       "run_id": "20260930T135145Z-db62ea68",
       "scenario_id": "bench-cpu-w1-best-fit-ropen-t2",
-      "source_report": "D:\\Workspace\\Atlas\\docs\\benchmarks\\2026-09-30\\scaling\\report.json.gz",
+      "source_report": "docs/benchmarks/2026-09-30/scaling/report.json.gz",
       "trial": 2,
       "unfinished_at_deadline": 0
     },
@@ -715,7 +715,7 @@
       "jobs_succeeded": 300,
       "run_id": "20260930T135145Z-db62ea68",
       "scenario_id": "bench-cpu-w1-best-fit-ropen-t3",
-      "source_report": "D:\\Workspace\\Atlas\\docs\\benchmarks\\2026-09-30\\scaling\\report.json.gz",
+      "source_report": "docs/benchmarks/2026-09-30/scaling/report.json.gz",
       "trial": 3,
       "unfinished_at_deadline": 0
     },
@@ -728,7 +728,7 @@
       "jobs_succeeded": 300,
       "run_id": "20260930T135145Z-db62ea68",
       "scenario_id": "bench-cpu-w2-best-fit-ropen-t1",
-      "source_report": "D:\\Workspace\\Atlas\\docs\\benchmarks\\2026-09-30\\scaling\\report.json.gz",
+      "source_report": "docs/benchmarks/2026-09-30/scaling/report.json.gz",
       "trial": 1,
       "unfinished_at_deadline": 0
     },
@@ -741,7 +741,7 @@
       "jobs_succeeded": 300,
       "run_id": "20260930T135145Z-db62ea68",
       "scenario_id": "bench-cpu-w2-best-fit-ropen-t2",
-      "source_report": "D:\\Workspace\\Atlas\\docs\\benchmarks\\2026-09-30\\scaling\\report.json.gz",
+      "source_report": "docs/benchmarks/2026-09-30/scaling/report.json.gz",
       "trial": 2,
       "unfinished_at_deadline": 0
     },
@@ -754,7 +754,7 @@
       "jobs_succeeded": 300,
       "run_id": "20260930T135145Z-db62ea68",
       "scenario_id": "bench-cpu-w2-best-fit-ropen-t3",
-      "source_report": "D:\\Workspace\\Atlas\\docs\\benchmarks\\2026-09-30\\scaling\\report.json.gz",
+      "source_report": "docs/benchmarks/2026-09-30/scaling/report.json.gz",
       "trial": 3,
       "unfinished_at_deadline": 0
     },
@@ -767,7 +767,7 @@
       "jobs_succeeded": 300,
       "run_id": "20260930T135145Z-db62ea68",
       "scenario_id": "bench-cpu-w4-best-fit-ropen-t1",
-      "source_report": "D:\\Workspace\\Atlas\\docs\\benchmarks\\2026-09-30\\scaling\\report.json.gz",
+      "source_report": "docs/benchmarks/2026-09-30/scaling/report.json.gz",
       "trial": 1,
       "unfinished_at_deadline": 0
     },
@@ -780,7 +780,7 @@
       "jobs_succeeded": 300,
       "run_id": "20260930T135145Z-db62ea68",
       "scenario_id": "bench-cpu-w4-best-fit-ropen-t2",
-      "source_report": "D:\\Workspace\\Atlas\\docs\\benchmarks\\2026-09-30\\scaling\\report.json.gz",
+      "source_report": "docs/benchmarks/2026-09-30/scaling/report.json.gz",
       "trial": 2,
       "unfinished_at_deadline": 0
     },
@@ -793,7 +793,7 @@
       "jobs_succeeded": 300,
       "run_id": "20260930T135145Z-db62ea68",
       "scenario_id": "bench-cpu-w4-best-fit-ropen-t3",
-      "source_report": "D:\\Workspace\\Atlas\\docs\\benchmarks\\2026-09-30\\scaling\\report.json.gz",
+      "source_report": "docs/benchmarks/2026-09-30/scaling/report.json.gz",
       "trial": 3,
       "unfinished_at_deadline": 0
     },
@@ -806,7 +806,7 @@
       "jobs_succeeded": 300,
       "run_id": "20260930T135145Z-db62ea68",
       "scenario_id": "bench-cpu-w8-best-fit-ropen-t1",
-      "source_report": "D:\\Workspace\\Atlas\\docs\\benchmarks\\2026-09-30\\scaling\\report.json.gz",
+      "source_report": "docs/benchmarks/2026-09-30/scaling/report.json.gz",
       "trial": 1,
       "unfinished_at_deadline": 0
     },
@@ -819,7 +819,7 @@
       "jobs_succeeded": 300,
       "run_id": "20260930T135145Z-db62ea68",
       "scenario_id": "bench-cpu-w8-best-fit-ropen-t2",
-      "source_report": "D:\\Workspace\\Atlas\\docs\\benchmarks\\2026-09-30\\scaling\\report.json.gz",
+      "source_report": "docs/benchmarks/2026-09-30/scaling/report.json.gz",
       "trial": 2,
       "unfinished_at_deadline": 0
     },
@@ -832,7 +832,7 @@
       "jobs_succeeded": 300,
       "run_id": "20260930T135145Z-db62ea68",
       "scenario_id": "bench-cpu-w8-best-fit-ropen-t3",
-      "source_report": "D:\\Workspace\\Atlas\\docs\\benchmarks\\2026-09-30\\scaling\\report.json.gz",
+      "source_report": "docs/benchmarks/2026-09-30/scaling/report.json.gz",
       "trial": 3,
       "unfinished_at_deadline": 0
     },
@@ -845,7 +845,7 @@
       "jobs_succeeded": 300,
       "run_id": "20260930T135145Z-db62ea68",
       "scenario_id": "bench-cpu-w16-best-fit-ropen-t1",
-      "source_report": "D:\\Workspace\\Atlas\\docs\\benchmarks\\2026-09-30\\scaling\\report.json.gz",
+      "source_report": "docs/benchmarks/2026-09-30/scaling/report.json.gz",
       "trial": 1,
       "unfinished_at_deadline": 0
     },
@@ -858,7 +858,7 @@
       "jobs_succeeded": 300,
       "run_id": "20260930T135145Z-db62ea68",
       "scenario_id": "bench-cpu-w16-best-fit-ropen-t2",
-      "source_report": "D:\\Workspace\\Atlas\\docs\\benchmarks\\2026-09-30\\scaling\\report.json.gz",
+      "source_report": "docs/benchmarks/2026-09-30/scaling/report.json.gz",
       "trial": 2,
       "unfinished_at_deadline": 0
     },
@@ -871,7 +871,7 @@
       "jobs_succeeded": 300,
       "run_id": "20260930T135145Z-db62ea68",
       "scenario_id": "bench-cpu-w16-best-fit-ropen-t3",
-      "source_report": "D:\\Workspace\\Atlas\\docs\\benchmarks\\2026-09-30\\scaling\\report.json.gz",
+      "source_report": "docs/benchmarks/2026-09-30/scaling/report.json.gz",
       "trial": 3,
       "unfinished_at_deadline": 0
     },
@@ -884,7 +884,7 @@
       "jobs_succeeded": 300,
       "run_id": "20260930T135319Z-e4870632",
       "scenario_id": "bench-mixed-w8-first-fit-ropen-t1",
-      "source_report": "D:\\Workspace\\Atlas\\docs\\benchmarks\\2026-09-30\\mixed\\report.json.gz",
+      "source_report": "docs/benchmarks/2026-09-30/mixed/report.json.gz",
       "trial": 1,
       "unfinished_at_deadline": 0
     },
@@ -897,7 +897,7 @@
       "jobs_succeeded": 300,
       "run_id": "20260930T135319Z-e4870632",
       "scenario_id": "bench-mixed-w8-first-fit-ropen-t2",
-      "source_report": "D:\\Workspace\\Atlas\\docs\\benchmarks\\2026-09-30\\mixed\\report.json.gz",
+      "source_report": "docs/benchmarks/2026-09-30/mixed/report.json.gz",
       "trial": 2,
       "unfinished_at_deadline": 0
     },
@@ -910,7 +910,7 @@
       "jobs_succeeded": 300,
       "run_id": "20260930T135319Z-e4870632",
       "scenario_id": "bench-mixed-w8-first-fit-ropen-t3",
-      "source_report": "D:\\Workspace\\Atlas\\docs\\benchmarks\\2026-09-30\\mixed\\report.json.gz",
+      "source_report": "docs/benchmarks/2026-09-30/mixed/report.json.gz",
       "trial": 3,
       "unfinished_at_deadline": 0
     },
@@ -923,7 +923,7 @@
       "jobs_succeeded": 300,
       "run_id": "20260930T135319Z-e4870632",
       "scenario_id": "bench-mixed-w8-best-fit-ropen-t1",
-      "source_report": "D:\\Workspace\\Atlas\\docs\\benchmarks\\2026-09-30\\mixed\\report.json.gz",
+      "source_report": "docs/benchmarks/2026-09-30/mixed/report.json.gz",
       "trial": 1,
       "unfinished_at_deadline": 0
     },
@@ -936,7 +936,7 @@
       "jobs_succeeded": 300,
       "run_id": "20260930T135319Z-e4870632",
       "scenario_id": "bench-mixed-w8-best-fit-ropen-t2",
-      "source_report": "D:\\Workspace\\Atlas\\docs\\benchmarks\\2026-09-30\\mixed\\report.json.gz",
+      "source_report": "docs/benchmarks/2026-09-30/mixed/report.json.gz",
       "trial": 2,
       "unfinished_at_deadline": 0
     },
@@ -949,7 +949,7 @@
       "jobs_succeeded": 300,
       "run_id": "20260930T135319Z-e4870632",
       "scenario_id": "bench-mixed-w8-best-fit-ropen-t3",
-      "source_report": "D:\\Workspace\\Atlas\\docs\\benchmarks\\2026-09-30\\mixed\\report.json.gz",
+      "source_report": "docs/benchmarks/2026-09-30/mixed/report.json.gz",
       "trial": 3,
       "unfinished_at_deadline": 0
     },
@@ -962,7 +962,7 @@
       "jobs_succeeded": 300,
       "run_id": "20260930T135354Z-30c07a06",
       "scenario_id": "bench-cpu-w8-best-fit-r50-t1",
-      "source_report": "D:\\Workspace\\Atlas\\docs\\benchmarks\\2026-09-30\\load\\report.json.gz",
+      "source_report": "docs/benchmarks/2026-09-30/load/report.json.gz",
       "trial": 1,
       "unfinished_at_deadline": 0
     },
@@ -975,7 +975,7 @@
       "jobs_succeeded": 300,
       "run_id": "20260930T135354Z-30c07a06",
       "scenario_id": "bench-cpu-w8-best-fit-r50-t2",
-      "source_report": "D:\\Workspace\\Atlas\\docs\\benchmarks\\2026-09-30\\load\\report.json.gz",
+      "source_report": "docs/benchmarks/2026-09-30/load/report.json.gz",
       "trial": 2,
       "unfinished_at_deadline": 0
     },
@@ -988,7 +988,7 @@
       "jobs_succeeded": 300,
       "run_id": "20260930T135354Z-30c07a06",
       "scenario_id": "bench-cpu-w8-best-fit-r50-t3",
-      "source_report": "D:\\Workspace\\Atlas\\docs\\benchmarks\\2026-09-30\\load\\report.json.gz",
+      "source_report": "docs/benchmarks/2026-09-30/load/report.json.gz",
       "trial": 3,
       "unfinished_at_deadline": 0
     },
@@ -1001,7 +1001,7 @@
       "jobs_succeeded": 300,
       "run_id": "20260930T135354Z-30c07a06",
       "scenario_id": "bench-cpu-w8-best-fit-r150-t1",
-      "source_report": "D:\\Workspace\\Atlas\\docs\\benchmarks\\2026-09-30\\load\\report.json.gz",
+      "source_report": "docs/benchmarks/2026-09-30/load/report.json.gz",
       "trial": 1,
       "unfinished_at_deadline": 0
     },
@@ -1014,7 +1014,7 @@
       "jobs_succeeded": 300,
       "run_id": "20260930T135354Z-30c07a06",
       "scenario_id": "bench-cpu-w8-best-fit-r150-t2",
-      "source_report": "D:\\Workspace\\Atlas\\docs\\benchmarks\\2026-09-30\\load\\report.json.gz",
+      "source_report": "docs/benchmarks/2026-09-30/load/report.json.gz",
       "trial": 2,
       "unfinished_at_deadline": 0
     },
@@ -1027,7 +1027,7 @@
       "jobs_succeeded": 300,
       "run_id": "20260930T135354Z-30c07a06",
       "scenario_id": "bench-cpu-w8-best-fit-r150-t3",
-      "source_report": "D:\\Workspace\\Atlas\\docs\\benchmarks\\2026-09-30\\load\\report.json.gz",
+      "source_report": "docs/benchmarks/2026-09-30/load/report.json.gz",
       "trial": 3,
       "unfinished_at_deadline": 0
     },
@@ -1040,7 +1040,7 @@
       "jobs_succeeded": 300,
       "run_id": "20260930T135354Z-30c07a06",
       "scenario_id": "bench-cpu-w8-best-fit-r500-t1",
-      "source_report": "D:\\Workspace\\Atlas\\docs\\benchmarks\\2026-09-30\\load\\report.json.gz",
+      "source_report": "docs/benchmarks/2026-09-30/load/report.json.gz",
       "trial": 1,
       "unfinished_at_deadline": 0
     },
@@ -1053,7 +1053,7 @@
       "jobs_succeeded": 300,
       "run_id": "20260930T135354Z-30c07a06",
       "scenario_id": "bench-cpu-w8-best-fit-r500-t2",
-      "source_report": "D:\\Workspace\\Atlas\\docs\\benchmarks\\2026-09-30\\load\\report.json.gz",
+      "source_report": "docs/benchmarks/2026-09-30/load/report.json.gz",
       "trial": 2,
       "unfinished_at_deadline": 0
     },
@@ -1066,7 +1066,7 @@
       "jobs_succeeded": 300,
       "run_id": "20260930T135354Z-30c07a06",
       "scenario_id": "bench-cpu-w8-best-fit-r500-t3",
-      "source_report": "D:\\Workspace\\Atlas\\docs\\benchmarks\\2026-09-30\\load\\report.json.gz",
+      "source_report": "docs/benchmarks/2026-09-30/load/report.json.gz",
       "trial": 3,
       "unfinished_at_deadline": 0
     }
